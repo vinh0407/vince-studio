@@ -51,7 +51,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
     body {
       font-family: var(--font-body);
       font-size: 16px;
@@ -267,6 +267,7 @@
       pointer-events: none;
     }
     .fab-chat:hover { transform: scale(1.08); background: var(--gold); color: #fff; }
+    html[data-theme="dark"] .fab-chat:hover { color: #0b0d11; }
     .fab-chat svg { width: 23px; height: 23px; }
 
     .chat-popup {
@@ -303,6 +304,7 @@
       margin-top: 4px;
     }
     .form-status.err { color: #c0392b; }
+    html[data-theme="dark"] .form-status.err { color: #f87171; }
 
     /* ================= HEADER ================= */
     .site-header {
@@ -357,8 +359,8 @@
       white-space: nowrap;
     }
     .mobile-subnav a.m-zalo {
-      background: var(--gold);
-      border-color: var(--gold);
+      background: #0068ff;
+      border-color: #0068ff;
       color: #fff;
     }
     .nav-links {
@@ -673,33 +675,6 @@
     .f-arrow { font-family: var(--font-mono); color: var(--gold-light); font-size: 0.8rem; }
     .flow-log { font-family: var(--font-mono); font-size: 0.62rem; color: #cbd5e1; background: rgba(0,0,0,0.32); border-radius: 5px; padding: 6px 10px; display: flex; justify-content: space-between; }
 
-    /* Hospitality UI Preview Mocks (Spa & Menu QR VI/EN) */
-    .spa-mock, .qr-mock {
-      background: var(--surface); color: var(--ink); border-radius: 8px;
-      display: flex; flex-direction: column; justify-content: space-between;
-      border: 1px solid var(--line-strong); overflow: hidden;
-    }
-    .mock-photo {
-      width: 100%; height: 118px; object-fit: cover; display: block;
-      transition: transform 0.55s var(--ease);
-    }
-    .spa-mock:hover .mock-photo, .qr-mock:hover .mock-photo { transform: scale(1.03); }
-    .mock-inner { padding: 11px 14px 12px; display: flex; flex-direction: column; gap: 6px; }
-    .mock-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-    .mock-brand { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.02em; }
-    .mock-tag { font-family: var(--font-mono); font-size: 0.58rem; padding: 2px 7px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); }
-    .mock-list { display: flex; flex-direction: column; gap: 4px; margin: 2px 0; }
-    .mock-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.74rem; padding: 4px 8px; border-radius: 5px; background: var(--bg-alt); }
-    .mock-row strong { font-weight: 600; color: var(--ink); }
-    .mock-row span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--gold); font-weight: 600; }
-    .mock-foot { display: flex; align-items: center; justify-content: space-between; font-size: 0.68rem; color: var(--ink-muted); padding-top: 6px; border-top: 1px solid var(--line); }
-    .mock-cta { background: var(--gold); color: #fff; padding: 4px 10px; border-radius: 5px; font-size: 0.66rem; font-weight: 600; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; transition: background-color 0.16s ease; }
-    .mock-cta:hover { background: var(--gold-hover); }
-    .qr-lang-toggle { display: inline-flex; gap: 4px; }
-    .qr-lang-btn { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink-soft); }
-    .qr-lang-btn.active { background: var(--espresso); border-color: var(--espresso); color: #fff; }
-    html[data-theme="dark"] .qr-lang-btn.active { background: var(--gold-light); border-color: var(--gold-light); color: #0b0d11; }
-
     /* Optional collapsible audit drawer */
     .audit-drawer {
       background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 0 20px;
@@ -730,25 +705,15 @@
     /* Form validation & Undo banner */
     .field input.field-err, .field textarea.field-err { border-color: #c0392b; box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12); }
     .field-hint { display: block; font-size: 0.76rem; color: #c0392b; margin-top: 4px; min-height: 1em; }
+    html[data-theme="dark"] .field-hint { color: #f87171; }
     .undo-link { margin-left: 8px; text-decoration: underline; font-weight: 600; color: var(--gold); cursor: pointer; }
-
-    .phone-stage {
-      background: var(--bg-alt); border: 1px solid var(--line); border-radius: 8px;
-      padding: 16px; display: flex; align-items: center; justify-content: center; gap: 18px;
-      aspect-ratio: 16 / 9; overflow: hidden;
-    }
-    .phone-bezel { width: 108px; background: #0d0f14; border-radius: 20px; padding: 5px; box-shadow: 0 14px 28px rgba(17, 19, 24, 0.25); flex-shrink: 0; }
-    .phone-bezel img { width: 100%; border-radius: 15px; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; }
-    .phone-notes { display: flex; flex-direction: column; gap: 8px; }
-    .phone-stat strong { display: block; font-family: var(--font-display); font-size: 1.12rem; font-weight: 600; line-height: 1.1; }
-    .phone-stat span { font-family: var(--font-mono); font-size: 0.64rem; color: var(--ink-muted); }
 
     .book-dots { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
     .book-dot { height: 6px; width: 18px; border-radius: 999px; background: var(--line-strong); transition: all 0.25s var(--ease); }
     .book-dot.active { width: 32px; background: var(--gold); }
 
     /* ================= 6-STEP PROCESS (GRAPHITE BAND) ================= */
-    .dark-band { background: var(--espresso); color: #eef0f4; padding: 80px 0; }
+    .dark-band { background: var(--espresso); color: #eef0f4; padding: 80px 0; border-top: 1px solid var(--espresso-line); border-bottom: 1px solid var(--espresso-line); }
     .dark-band .section-head { border-bottom-color: var(--espresso-line); }
     .dark-band .kicker { color: var(--gold-light); }
     .dark-band .section-title { color: #fff; }
@@ -781,17 +746,6 @@
     .proc-card-tag { padding: 2px 8px; border-radius: 999px; background: rgba(122, 162, 255, 0.14); color: var(--gold-light); font-size: 0.64rem; }
     .proc-card h3 { font-family: var(--font-display); font-size: 1.32rem; font-weight: 600; color: #fff; margin-bottom: 6px; }
     .proc-card p { font-size: 0.87rem; color: #a9b4c6; line-height: 1.6; }
-
-    /* ================= SIMPLE NON-TECH CAPABILITIES ================= */
-    .simple-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
-    .simple-item {
-      background: var(--surface); border: 1px solid var(--line);
-      border-radius: 8px; padding: 20px 16px; text-align: center;
-      transition: border-color 0.2s ease, transform 0.2s var(--ease);
-    }
-    .simple-item:hover { border-color: var(--gold); transform: translateY(-2px); }
-    .simple-item strong { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 4px; }
-    .simple-item span { font-size: 0.78rem; color: var(--ink-muted); }
 
     /* ================= PRICING ================= */
     .price-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -992,7 +946,7 @@
     .field textarea { min-height: 86px; resize: vertical; }
 
     /* ================= FOOTER (4-COL GRAPHITE) ================= */
-    .site-footer { background: var(--espresso-deep); color: #cbd5e1; padding: 56px 0 28px; font-size: 0.9rem; }
+    .site-footer { background: var(--espresso-deep); color: #cbd5e1; padding: 56px 0 28px; font-size: 0.9rem; border-top: 1px solid var(--espresso-line); }
     .footer-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 38px; padding-bottom: 36px; border-bottom: 1px solid var(--espresso-line); }
     .footer-brand { font-family: var(--font-display); font-size: 1.65rem; font-weight: 700; color: #fff; margin-bottom: 12px; display: inline-flex; align-items: center; gap: 10px; letter-spacing: 0.03em; }
     .footer-desc { font-size: 0.87rem; line-height: 1.66; color: #94a3b8; max-width: 34ch; margin-bottom: 16px; }
@@ -1020,16 +974,17 @@
     }
 
     @media (max-width: 980px) {
+      html { scroll-padding-top: 118px; }
       .wrap { padding: 0 20px; }
       .nav-links { display: none; }
       .mobile-subnav { display: flex; }
       .hero { padding: 68px 0 60px; }
       .demo-grid, .contact-grid, .check-grid { grid-template-columns: 1fr; gap: 28px; }
       .score-card { position: static; }
-      .svc-grid, .proc-detail-grid, .price-grid, .ind-grid { grid-template-columns: 1fr 1fr; }
+      .svc-grid, .proc-detail-grid, .ind-grid { grid-template-columns: 1fr 1fr; }
+      .price-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
       .addon-grid { grid-template-columns: repeat(2, 1fr); }
       .faq-list { grid-template-columns: 1fr; }
-      .simple-grid { grid-template-columns: repeat(2, 1fr); }
       .proc-rail { grid-template-columns: repeat(3, 1fr); gap: 16px; }
       .proc-rail::before, .proc-rail-progress { display: none; }
       .case { flex: 0 0 86%; grid-template-columns: 1fr; gap: 14px; padding: 14px; transform: perspective(900px) rotateY(-8deg) scale(0.92) translateX(6px); opacity: 0.6; }
@@ -1066,19 +1021,19 @@
       .ind-item::after { display: none; }
 
       /* 6-Step Process: show ACTIVE card + compact labels under circles */
-      .proc-rail { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-bottom: 16px; }
-      .proc-tab { align-items: center; text-align: center; gap: 5px; }
+      .proc-rail { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 6px; margin-bottom: 16px; }
+      .proc-tab { align-items: center; text-align: center; gap: 4px; }
       .proc-dot { width: 32px; height: 32px; font-size: 0.7rem; }
-      .proc-tab-label { display: block; font-size: 0.62rem; line-height: 1.2; max-width: 56px; }
+      .proc-tab-label { display: block; font-size: 0.68rem; line-height: 1.25; }
       .proc-detail-grid { grid-template-columns: 1fr; }
       .proc-card { display: none; padding: 18px; }
       .proc-card.active { display: block; transform: none; }
 
-      /* Tech & Add-ons: 2-col compact */
-      .simple-grid, .addon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-      .simple-item, .addon-card { padding: 12px 10px; text-align: left; }
-      .simple-item strong, .addon-card strong { font-size: 0.8rem; margin-bottom: 2px; }
-      .simple-item span, .addon-card span { font-size: 0.72rem; line-height: 1.35; }
+      /* Add-ons: 2-col compact */
+      .addon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .addon-card { padding: 12px 10px; text-align: left; }
+      .addon-card strong { font-size: 0.8rem; margin-bottom: 2px; }
+      .addon-card span { font-size: 0.72rem; line-height: 1.35; }
 
       /* 8-Criteria Audit: compact */
       .check-grid { gap: 14px; }
@@ -1113,7 +1068,7 @@
       .c-val { font-size: 0.9rem; }
       .site-footer { padding: 40px 0 24px; }
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 22px; padding-bottom: 24px; }
-      .footer-grid > div:first-child { grid-column: 1 / -1; }
+      .footer-grid > div:first-child, .footer-grid > div:last-child { grid-column: 1 / -1; }
 
       /* Smaller header & FAB chat bubble */
       .header-inner { gap: 8px; height: 58px; }
@@ -1217,22 +1172,22 @@
     <!-- COMPACT BOOK-FLIP TEMPLATES -->
     <section class="section section-alt" id="work">
       <div class="wrap">
-        <div class="section-head reveal" style="margin-bottom: 18px; padding-bottom: 18px;">
+        <div class="section-head reveal">
           <div>
             <p class="kicker">Mẫu website &amp; giải pháp</p>
             <h2 class="section-title">Các mẫu tham khảo</h2>
-            <p class="section-note">Lướt ngang hoặc bấm mũi tên để lật từng mẫu — gồm 2 bố cục minh họa ngành Spa/Café và 2 website đang chạy thật.</p>
+            <p class="section-note">Lướt ngang hoặc bấm mũi tên để lật từng mẫu — gồm 2 bố cục minh họa Spa/Café, 1 luồng Trợ lý AI và 2 website đang chạy thật.</p>
           </div>
           <div class="filter-tabs" role="group" aria-label="Lọc mẫu">
-            <button class="filter-tab active" type="button" data-filter="all">Tất cả (5)</button>
-            <button class="filter-tab" type="button" data-filter="web">Website</button>
-            <button class="filter-tab" type="button" data-filter="ai">AI &amp; Chatbot</button>
-            <button class="filter-tab" type="button" data-filter="mobile">App Mobile</button>
+            <button class="filter-tab active" type="button" aria-pressed="true" data-filter="all">Tất cả (5)</button>
+            <button class="filter-tab" type="button" aria-pressed="false" data-filter="fnb">Spa &amp; F&amp;B</button>
+            <button class="filter-tab" type="button" aria-pressed="false" data-filter="live">Web thật</button>
+            <button class="filter-tab" type="button" aria-pressed="false" data-filter="ai">AI &amp; QR</button>
           </div>
         </div>
 
         <div class="book-controls">
-          <span class="case-kind" id="bookCurrentTitle" style="margin: 0;">Đang xem: Spa &amp; Wellness</span>
+          <span class="case-kind" id="bookCurrentTitle" aria-live="polite" style="margin: 0;">Đang xem: Spa &amp; Wellness</span>
           <div class="book-nav">
             <button class="book-btn" id="bookPrev" type="button" aria-label="Mẫu trước">←</button>
             <span class="book-counter" id="bookCounter">01 / 05</span>
@@ -1242,13 +1197,13 @@
 
         <div class="book-viewport">
           <div class="book-track" id="bookTrack" tabindex="0" aria-label="Danh sách mẫu lướt ngang">
-            <article class="case is-active" data-cats="web" data-title="Spa & Wellness">
+            <article class="case is-active" data-cats="fnb" data-title="Spa & Wellness">
               <div class="media-frame">
                 <div class="browser-bar">
                   <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
                   <span class="b-url">mocan-spa.demo (bố cục minh họa)</span>
                 </div>
-                <img src="assets/spa_web_demo.png" alt="Mộc An Spa — Ảnh giao diện website đầy đủ minh họa" />
+                <img src="assets/spa_web_demo.png" decoding="async" alt="Mộc An Spa — Ảnh giao diện website đầy đủ minh họa" />
               </div>
               <div class="case-body">
                 <div class="case-head-row"><span class="case-num">01</span><span class="case-year">Mẫu Spa &amp; Thẩm mỹ</span></div>
@@ -1266,13 +1221,13 @@
               </div>
             </article>
 
-            <article class="case" data-cats="web mobile" data-title="Menu QR Song Ngữ">
+            <article class="case" data-cats="fnb ai" data-title="Menu QR Song Ngữ">
               <div class="media-frame">
                 <div class="browser-bar">
                   <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
                   <span class="b-url">caphe-an.demo/menu-qr (bố cục minh họa)</span>
                 </div>
-                <img src="assets/cafe_qr_web_demo.png" alt="Cà Phê An — Ảnh giao diện Menu số QR đầy đủ minh họa" />
+                <img src="assets/cafe_qr_web_demo.png" loading="lazy" decoding="async" alt="Cà Phê An — Ảnh giao diện Menu số QR đầy đủ minh họa" />
               </div>
               <div class="case-body">
                 <div class="case-head-row"><span class="case-num">02</span><span class="case-year">Mẫu Café &amp; Nhà hàng</span></div>
@@ -1290,13 +1245,13 @@
               </div>
             </article>
 
-            <article class="case" data-cats="web mobile" data-title="Smart Room Search">
+            <article class="case" data-cats="live" data-title="Smart Room Search">
               <div class="media-frame">
                 <div class="browser-bar">
                   <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
                   <span class="b-url">smart-room-search.vercel.app</span>
                 </div>
-                <img src="assets/smart_room_demo.png" alt="Smart Room Search — Website thật có bản đồ chi nhánh" />
+                <img src="assets/smart_room_demo.png" loading="lazy" decoding="async" alt="Smart Room Search — Website thật có bản đồ chi nhánh" />
               </div>
               <div class="case-body">
                 <div class="case-head-row"><span class="case-num">03</span><span class="case-year">Website thật</span></div>
@@ -1314,7 +1269,7 @@
               </div>
             </article>
 
-            <article class="case" data-cats="web ai" data-title="Trợ lý AI 24/7">
+            <article class="case" data-cats="ai" data-title="Trợ lý AI 24/7">
               <div class="flow-mock" aria-label="Mô phỏng luồng trợ lý tự động">
                 <div class="flow-top"><span>VINCE · TỰ ĐỘNG HÓA</span><span class="flow-live">Đang chạy</span></div>
                 <div class="flow-nodes">
@@ -1342,13 +1297,13 @@
               </div>
             </article>
 
-            <article class="case" data-cats="web" data-title="FITFLOW">
+            <article class="case" data-cats="live" data-title="FITFLOW">
               <div class="media-frame">
                 <div class="browser-bar">
                   <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
                   <span class="b-url">fitflow-training-delta.vercel.app</span>
                 </div>
-                <img src="assets/fitflow_demo.png" alt="FITFLOW — Website thật phong cách hiện đại" />
+                <img src="assets/fitflow_demo.png" loading="lazy" decoding="async" alt="FITFLOW — Website thật phong cách hiện đại" />
               </div>
               <div class="case-body">
                 <div class="case-head-row"><span class="case-num">05</span><span class="case-year">Website thật</span></div>
@@ -1367,7 +1322,7 @@
             </article>
           </div>
         </div>
-        <div class="book-dots" id="bookDots" aria-label="Chọn mẫu"></div>
+        <div class="book-dots" id="bookDots" role="group" aria-label="Chọn mẫu"></div>
       </div>
     </section>
 
@@ -1435,9 +1390,9 @@
     </section>
 
     <!-- INDUSTRY DIRECTORY (SELECT TEMPLATE DIRECTION BY NICHE) -->
-    <section class="section" id="industries" style="padding-top: 16px;">
+    <section class="section" id="industries">
       <div class="wrap">
-        <div class="section-head reveal" style="margin-bottom: 24px; padding-bottom: 18px;">
+        <div class="section-head reveal">
           <div>
             <p class="kicker">Gợi ý theo ngành nghề</p>
             <h2 class="section-title">Chọn nhanh ngành của bạn để điền sẵn tư vấn</h2>
@@ -1488,33 +1443,33 @@
           <div class="ind-col" data-ind-group="realestate" hidden>
             <h4>Bất động sản &amp; Kiến trúc</h4>
             <ul class="ind-list">
-              <li><button class="ind-item" type="button" data-ind="Website Bất động sản">Website bất động sản</button></li>
-              <li><button class="ind-item" type="button" data-ind="Website Nội thất">Website nội thất</button></li>
-              <li><button class="ind-item" type="button" data-ind="Website Kiến trúc">Website kiến trúc</button></li>
-              <li><button class="ind-item" type="button" data-ind="Website Xây dựng">Website xây dựng</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Bất động sản" data-service="Thiết kế website doanh nghiệp">Website bất động sản</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Nội thất" data-service="Thiết kế website doanh nghiệp">Website nội thất</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Kiến trúc" data-service="Thiết kế website doanh nghiệp">Website kiến trúc</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Xây dựng" data-service="Thiết kế website doanh nghiệp">Website xây dựng</button></li>
             </ul>
           </div>
           <div class="ind-col" data-ind-group="realestate" hidden>
             <h4>Ô tô &amp; Thiết bị</h4>
             <ul class="ind-list">
-              <li><button class="ind-item" type="button" data-ind="Website Ô tô - Xe máy">Website ô tô – xe máy</button></li>
-              <li><button class="ind-item" type="button" data-ind="Website Điện máy">Website điện máy</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Ô tô - Xe máy" data-service="Thiết kế website doanh nghiệp">Website ô tô – xe máy</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Điện máy" data-service="Website bán hàng">Website điện máy</button></li>
             </ul>
           </div>
 
           <div class="ind-col" data-ind-group="biz" hidden>
             <h4>Giáo dục</h4>
             <ul class="ind-list">
-              <li><button class="ind-item" type="button" data-ind="Website Trường học">Website trường học</button></li>
-              <li><button class="ind-item" type="button" data-ind="Website Khóa học / E-learning">Website khóa học online</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Trường học" data-service="Thiết kế website doanh nghiệp">Website trường học</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Khóa học / E-learning" data-service="Thiết kế website doanh nghiệp">Website khóa học online</button></li>
             </ul>
           </div>
           <div class="ind-col" data-ind-group="biz" hidden>
             <h4>Doanh nghiệp &amp; Cá nhân</h4>
             <ul class="ind-list">
-              <li><button class="ind-item" type="button" data-ind="Website Công ty luật">Website công ty luật</button></li>
-              <li><button class="ind-item" type="button" data-ind="Website Tin tức & Blog">Website tin tức / Blog</button></li>
-              <li><button class="ind-item" type="button" data-ind="Website Cá nhân / Portfolio">Website cá nhân</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Công ty luật" data-service="Thiết kế website doanh nghiệp">Website công ty luật</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Tin tức & Blog" data-service="Thiết kế website doanh nghiệp">Website tin tức / Blog</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Cá nhân / Portfolio" data-service="Trang đích quảng cáo">Website cá nhân</button></li>
             </ul>
           </div>
         </div>
@@ -1578,9 +1533,9 @@
     </section>
 
     <!-- ADD-ON & CORE SUPPORT (CONSOLIDATED) -->
-    <section class="section" id="addons" style="padding: 52px 0;">
+    <section class="section" id="addons">
       <div class="wrap">
-        <div class="section-head reveal" style="margin-bottom: 20px; padding-bottom: 14px;">
+        <div class="section-head reveal">
           <div>
             <p class="kicker">Vận hành trọn gói</p>
             <h2 class="section-title">Bạn lo bán hàng, phần kỹ thuật để Vince lo</h2>
@@ -1596,7 +1551,7 @@
     </section>
 
     <!-- OPTIONAL 8-CRITERIA AUDIT DRAWER -->
-    <section class="section section-alt" id="audit" style="padding: 28px 0;">
+    <section class="section section-alt" id="audit">
       <div class="wrap">
         <details class="audit-drawer">
           <summary>Đã có website? Tự kiểm tra nhanh 8 tiêu chí (tùy chọn)</summary>
@@ -1907,7 +1862,7 @@
   </button>
 
   <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox" aria-hidden="true">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lbCaption" aria-hidden="true">
     <div class="lb-box">
       <div class="lb-head"><span id="lbCaption">Ảnh mẫu</span><button class="theme-btn" id="lbClose" type="button">Đóng ✕</button></div>
       <div class="lb-body"><img id="lbImg" alt="Ảnh xem phóng to" hidden /></div>
@@ -1995,8 +1950,8 @@
       tab.setAttribute("tabindex", i === 0 ? "0" : "-1");
       tab.addEventListener("click", () => selectIndTab(tab));
       tab.addEventListener("keydown", e => {
-        if (e.key === "ArrowRight") { const next = indTabs[(i + 1) % indTabs.length]; selectIndTab(next); next.focus(); }
-        if (e.key === "ArrowLeft") { const prev = indTabs[(i - 1 + indTabs.length) % indTabs.length]; selectIndTab(prev); prev.focus(); }
+        if (e.key === "ArrowRight") { e.preventDefault(); const next = indTabs[(i + 1) % indTabs.length]; selectIndTab(next); next.focus(); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); const prev = indTabs[(i - 1 + indTabs.length) % indTabs.length]; selectIndTab(prev); prev.focus(); }
         if (e.key === "Home") { e.preventDefault(); selectIndTab(indTabs[0]); indTabs[0].focus(); }
         if (e.key === "End") { e.preventDefault(); selectIndTab(indTabs[indTabs.length - 1]); indTabs[indTabs.length - 1].focus(); }
       });
@@ -2019,49 +1974,14 @@
     procTabs.forEach((t, i) => {
       t.addEventListener("click", () => setActiveStep(i));
       t.addEventListener("keydown", e => {
-        if (e.key === "ArrowRight") { const n = (i + 1) % procTabs.length; setActiveStep(n); procTabs[n].focus(); }
-        if (e.key === "ArrowLeft") { const p = (i - 1 + procTabs.length) % procTabs.length; setActiveStep(p); procTabs[p].focus(); }
+        if (e.key === "ArrowRight") { e.preventDefault(); const n = (i + 1) % procTabs.length; setActiveStep(n); procTabs[n].focus(); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); const p = (i - 1 + procTabs.length) % procTabs.length; setActiveStep(p); procTabs[p].focus(); }
         if (e.key === "Home") { e.preventDefault(); setActiveStep(0); procTabs[0].focus(); }
         if (e.key === "End") { e.preventDefault(); setActiveStep(procTabs.length - 1); procTabs[procTabs.length - 1].focus(); }
       });
     });
     procCards.forEach(c => c.addEventListener("click", () => setActiveStep(Number(c.dataset.step))));
     setActiveStep(0);
-
-    // Interactive Menu QR VI/EN Demo inside #work slide 02
-    const qrData = {
-      vi: {
-        title: "Cà Phê An · Bàn 04",
-        note: "Bố cục minh họa · Không cần tải app",
-        btn: "Gọi món",
-        items: [["Cà phê muối đặc biệt", "45.000đ"], ["Trà đào cam sả", "52.000đ"], ["Bánh croissant bơ Pháp", "48.000đ"]]
-      },
-      en: {
-        title: "An Coffee · Table 04",
-        note: "Illustrative layout · No app install",
-        btn: "Order now",
-        items: [["Signature Salted Coffee", "45,000₫"], ["Peach Lemongrass Tea", "52,000₫"], ["French Butter Croissant", "48,000₫"]]
-      }
-    };
-    document.querySelectorAll("[data-qr-lang]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const lang = btn.dataset.qrLang;
-        const d = qrData[lang];
-        if (!d) return;
-        document.querySelectorAll("[data-qr-lang]").forEach(b => b.classList.toggle("active", b === btn));
-        document.getElementById("qrTitle").textContent = d.title;
-        document.getElementById("qrNote").textContent = d.note;
-        document.getElementById("qrBtn").textContent = d.btn;
-        const list = document.getElementById("qrItems");
-        list.innerHTML = "";
-        d.items.forEach(([name, price]) => {
-          const row = document.createElement("div"); row.className = "mock-row";
-          const st = document.createElement("strong"); st.textContent = name;
-          const sp = document.createElement("span"); sp.textContent = price;
-          row.append(st, sp); list.appendChild(row);
-        });
-      });
-    });
 
     // Horizontal Book-Flip Templates + Filter
     const bookTrack = document.getElementById("bookTrack");
@@ -2131,8 +2051,12 @@
     }, { passive: true });
     filterTabs.forEach(tab => {
       tab.addEventListener("click", () => {
-        filterTabs.forEach(t => t.classList.remove("active"));
+        filterTabs.forEach(t => {
+          t.classList.remove("active");
+          t.setAttribute("aria-pressed", "false");
+        });
         tab.classList.add("active");
+        tab.setAttribute("aria-pressed", "true");
         const f = tab.dataset.filter;
         allCases.forEach(el => el.hidden = f !== "all" && !(el.dataset.cats || "").split(" ").includes(f));
         visibleCases = allCases.filter(el => !el.hidden);
@@ -2165,13 +2089,13 @@
       let showZalo = true;
       if (/\b(gia|chi phi|bao nhieu|tien|bao gia|price|cost)\b/.test(s))
         parts.push("• Chi phí: Trang đích / Menu QR từ 2.5 triệu (5–7 ngày); Website + Trợ lý AI 24/7 từ 5.5 triệu (7–12 ngày).");
-      if (/bao lau|thoi gian|may ngay|nhanh|time|long/.test(s))
+      if (/\b(bao lau|thoi gian|may ngay|nhanh|time|long)\b/.test(s))
         parts.push("• Thời gian: 5–7 ngày (Menu QR / 1 trang) hoặc 7–12 ngày (Website đầy đủ). Luôn có demo miễn phí trong 48 giờ!");
       if (/menu|qr|cafe|ca phe|nha hang|restaurant/.test(s))
         parts.push("• Menu QR: Khách quét tại bàn là xem ngay (Việt / Anh), không cần tải app, bạn tự đổi giá bất cứ lúc nào.");
       if (/\b(spa|khach san|hotel|dat lich|booking|book)\b/.test(s))
         parts.push("• Spa / Khách sạn: Web bảng giá + đặt lịch + Trợ lý AI báo lịch trống 24/7, lưu SĐT về Zalo / Google Sheet.");
-      if (/chatbot|ai|bot|tu dong/.test(s))
+      if (/\b(chatbot|ai|bot|tu dong)\b/.test(s))
         parts.push("• Trợ lý AI 24/7: Trực tin nhắn thay nhân viên ca tối, sửa bảng giá trên Google Sheet là bot tự cập nhật ngay.");
       if (/duy tri|thang 7|phi an|sau 6 thang|hosting|ten mien/.test(s))
         parts.push("• Phí sau 6 tháng: Tên miền & hosting gia hạn giá gốc nhà cung cấp; AI tính theo mức dùng thực tế — báo rõ trước khi làm.");
@@ -2286,6 +2210,7 @@
       chatPopup.setAttribute("aria-hidden", String(!next));
       fabChat.setAttribute("aria-expanded", String(next));
       if (next) setTimeout(() => popupInput?.focus(), 180);
+      else fabChat?.focus();
     }
     fabChat?.addEventListener("click", e => { e.stopPropagation(); toggleChatPopup(); });
     chatPopupClose?.addEventListener("click", () => toggleChatPopup(false));
@@ -2405,7 +2330,7 @@
         formStatus.appendChild(undo);
       }
       document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => bizPhoneEl?.focus({ preventScroll: true }), 480);
+      setTimeout(() => (!bizNameEl?.value.trim() ? bizNameEl : bizPhoneEl)?.focus({ preventScroll: true }), 480);
     }
 
     // Pricing package quick-select
@@ -2446,19 +2371,27 @@
       });
     });
 
-    // Lightbox
+    // Lightbox with focus restore
     const lb = document.getElementById("lightbox");
     const lbImg = document.getElementById("lbImg");
     const lbCap = document.getElementById("lbCaption");
-    const closeLb = () => { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); lbImg.removeAttribute("src"); lbImg.hidden = true; };
+    const lbClose = document.getElementById("lbClose");
+    let lastLbTrigger = null;
+    const closeLb = () => {
+      lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true");
+      lbImg.removeAttribute("src"); lbImg.hidden = true;
+      lastLbTrigger?.focus();
+    };
     document.querySelectorAll("[data-zoom]").forEach(btn => {
       btn.addEventListener("click", () => {
+        lastLbTrigger = btn;
         lbImg.hidden = false; lbImg.src = btn.dataset.zoom; lbImg.alt = btn.dataset.caption || "Ảnh mẫu";
         lbCap.textContent = btn.dataset.caption || "Ảnh mẫu";
         lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
+        lbClose.focus();
       });
     });
-    document.getElementById("lbClose").addEventListener("click", closeLb);
+    lbClose.addEventListener("click", closeLb);
     lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && lb.classList.contains("open")) closeLb(); });
   </script>
