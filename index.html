@@ -69,7 +69,7 @@
 
     .skip-link {
       position: absolute; left: -9999px; top: 0; z-index: 999;
-      background: var(--espresso); color: #f7f2ea; padding: 10px 16px;
+      background: var(--espresso); color: #eef0f4; padding: 10px 16px;
     }
     .skip-link:focus { left: 12px; top: 12px; }
 
@@ -327,26 +327,39 @@
       gap: 10px;
       white-space: nowrap;
     }
-    .brand-mark {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      background: var(--espresso);
-      color: var(--gold-light);
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 700;
-      flex-shrink: 0;
-      border: 1px solid rgba(212, 169, 122, 0.35);
-    }
     .brand-name {
       font-family: var(--font-display);
       font-weight: 700;
       font-size: 1.48rem;
       letter-spacing: 0.04em;
+    }
+    .nav-links a.is-current { color: var(--ink); }
+    .nav-links a.is-current::after { transform: scaleX(1); }
+    .mobile-subnav {
+      display: none;
+      gap: 6px;
+      padding: 8px 14px;
+      border-top: 1px solid var(--line);
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .mobile-subnav::-webkit-scrollbar { display: none; }
+    .mobile-subnav a {
+      flex-shrink: 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ink-soft);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+    .mobile-subnav a.m-zalo {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #fff;
     }
     .nav-links {
       display: flex;
@@ -385,19 +398,21 @@
       transition: all 0.22s var(--ease);
     }
     .btn:active { transform: translateY(1px); }
-    .btn-primary { background: var(--espresso); color: #f7f2ea; }
-    html[data-theme="dark"] .btn-primary { background: var(--gold-light); color: #1a110d; }
-    .btn-primary:hover { background: var(--gold); color: #fff; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(35, 23, 18, 0.16); }
-    html[data-theme="dark"] .btn-primary:hover { background: var(--gold-hover); color: #1a110d; }
+    .btn-primary { background: var(--espresso); color: #f8fafc; }
+    html[data-theme="dark"] .btn-primary { background: var(--gold-light); color: #0b0d11; }
+    .btn-primary:hover { background: var(--gold); color: #fff; transform: translateY(-2px); box-shadow: 0 12px 26px rgba(17, 19, 24, 0.16); }
+    html[data-theme="dark"] .btn-primary:hover { background: var(--gold-hover); color: #0b0d11; }
     .btn-ghost { border: 1px solid var(--line-strong); color: var(--ink); }
     .btn-ghost:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+    .btn-zalo { background: #0068ff; color: #fff; }
+    .btn-zalo:hover { background: #0054cc; color: #fff; transform: translateY(-2px); box-shadow: 0 12px 24px rgba(17, 19, 24, 0.18); }
     .btn-sm { height: 36px; padding: 0 16px; font-size: 0.83rem; }
 
-    /* ================= HERO (CLEAN LUXURY, NO DEMO, NO PROOF STRIP) ================= */
+    /* ================= HERO ================= */
     .hero {
-      padding: 96px 0 88px;
+      padding: 88px 0 80px;
       background:
-        radial-gradient(ellipse at 50% 0%, rgba(212, 169, 122, 0.18), transparent 60%),
+        radial-gradient(ellipse at 50% 0%, rgba(36, 82, 199, 0.10), transparent 60%),
         var(--bg);
       border-bottom: 1px solid var(--line);
       text-align: center;
@@ -479,7 +494,7 @@
     .svc-card:hover {
       transform: translateY(-4px);
       border-color: var(--gold);
-      box-shadow: 0 18px 36px rgba(35, 23, 18, 0.08);
+      box-shadow: 0 18px 36px rgba(17, 19, 24, 0.08);
     }
     .svc-num {
       font-family: var(--font-mono); font-size: 0.7rem; font-weight: 500;
@@ -492,17 +507,30 @@
       font-family: var(--font-mono); font-size: 0.72rem; color: var(--ink-muted);
     }
 
-    /* ================= INDUSTRY DIRECTORY (LUXURY MEGA-GRID) ================= */
+    /* ================= INDUSTRY DIRECTORY (TABBED GROUPS) ================= */
+    .ind-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+    }
+    .ind-tab {
+      padding: 7px 14px; border-radius: 999px;
+      font-size: 0.82rem; font-weight: 500;
+      border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink-soft);
+      transition: all 0.18s var(--ease);
+    }
+    .ind-tab:hover { border-color: var(--gold); color: var(--gold); }
+    .ind-tab.active { background: var(--espresso); border-color: var(--espresso); color: #f8fafc; }
+    html[data-theme="dark"] .ind-tab.active { background: var(--gold-light); border-color: var(--gold-light); color: #0b0d11; }
     .ind-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 24px 28px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 28px;
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: 14px;
-      padding: 32px;
-      box-shadow: 0 12px 34px rgba(35, 23, 18, 0.05);
+      padding: 24px 28px;
+      box-shadow: 0 12px 34px rgba(17, 19, 24, 0.05);
     }
+    .ind-col[hidden] { display: none; }
     .ind-col h4 {
       font-family: var(--font-mono);
       font-size: 0.7rem;
@@ -550,22 +578,6 @@
       transform: translateX(2px);
     }
     .ind-item:hover::after { opacity: 1; transform: translateX(0); }
-    .ind-cta {
-      margin-top: 14px;
-      padding: 16px 18px;
-      border-radius: 10px;
-      background: var(--espresso);
-      color: #f7f2ea;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .ind-cta strong { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; color: #fff; }
-    .ind-cta span { display: block; font-size: 0.78rem; color: #cbb8a6; }
-    .ind-cta .btn { background: var(--gold-light); color: #1a110d; height: 34px; padding: 0 14px; font-size: 0.8rem; }
-    .ind-cta .btn:hover { background: #fff; color: #1a110d; }
     .filter-tabs { display: flex; flex-wrap: wrap; gap: 18px; }
     .filter-tab {
       position: relative; padding: 6px 0;
@@ -592,8 +604,8 @@
       display: inline-flex; align-items: center; justify-content: center;
       font-size: 1rem; transition: all 0.2s var(--ease);
     }
-    .book-btn:hover:not(:disabled) { border-color: var(--espresso); background: var(--espresso); color: #f7f2ea; }
-    html[data-theme="dark"] .book-btn:hover:not(:disabled) { border-color: var(--gold-light); background: var(--gold-light); color: #1a110d; }
+    .book-btn:hover:not(:disabled) { border-color: var(--espresso); background: var(--espresso); color: #f8fafc; }
+    html[data-theme="dark"] .book-btn:hover:not(:disabled) { border-color: var(--gold-light); background: var(--gold-light); color: #0b0d11; }
     .book-btn:disabled { opacity: 0.35; cursor: not-allowed; }
     .book-counter { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; color: var(--ink-soft); min-width: 72px; text-align: center; }
 
@@ -610,7 +622,7 @@
       display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 20px; align-items: center; padding: 18px 20px;
       border-radius: 12px; background: var(--surface); border: 1px solid var(--line);
-      box-shadow: 0 10px 26px rgba(35, 23, 18, 0.06);
+      box-shadow: 0 10px 26px rgba(17, 19, 24, 0.06);
       transform-origin: left center;
       transform: perspective(1100px) rotateY(-6deg) scale(0.94);
       opacity: 0.62; will-change: transform, opacity;
@@ -619,7 +631,7 @@
     .case.is-active {
       transform: perspective(1100px) rotateY(0deg) scale(1);
       opacity: 1; border-color: var(--gold);
-      box-shadow: -6px 0 18px -10px rgba(35, 23, 18, 0.16), 0 16px 34px rgba(35, 23, 18, 0.1);
+      box-shadow: -6px 0 18px -10px rgba(17, 19, 24, 0.16), 0 16px 34px rgba(17, 19, 24, 0.1);
     }
     .case.is-past {
       transform-origin: right center;
@@ -640,51 +652,33 @@
     .media-frame { border-radius: 8px; overflow: hidden; background: var(--espresso); border: 1px solid var(--line); }
     .browser-bar { display: flex; align-items: center; gap: 5px; padding: 7px 11px; background: var(--espresso-2); border-bottom: 1px solid rgba(255,255,255,0.08); }
     .b-dot { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,0.24); }
-    .b-url { margin-left: 6px; font-family: var(--font-mono); font-size: 0.64rem; color: #d7c7b7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .b-url { margin-left: 6px; font-family: var(--font-mono); font-size: 0.64rem; color: #a9b4c6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .media-frame img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; transition: transform 0.55s var(--ease); }
     .media-frame:hover img { transform: scale(1.03); }
 
     .flow-mock {
-      background: var(--espresso); color: #f7f2ea; border-radius: 8px; padding: 18px;
+      background: var(--espresso); color: #eef0f4; border-radius: 8px; padding: 18px;
       aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: space-between;
-      border: 1px solid rgba(212, 169, 122, 0.24);
-      background-image: radial-gradient(rgba(212,169,122,0.12) 1px, transparent 1px); background-size: 16px 16px;
+      border: 1px solid rgba(122, 162, 255, 0.28);
+      background-image: radial-gradient(rgba(122, 162, 255, 0.12) 1px, transparent 1px); background-size: 16px 16px;
     }
-    .flow-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.64rem; color: #c7b4a2; }
+    .flow-top { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.64rem; color: #a9b4c6; }
     .flow-live { color: var(--gold-light); display: inline-flex; align-items: center; gap: 5px; }
     .flow-live::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-light); animation: pulseDot 1.8s infinite; }
     .flow-nodes { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 6px; }
     .f-node { background: var(--espresso-2); border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; padding: 9px 7px; }
-    .f-node.active { border-color: var(--gold-light); background: rgba(212, 169, 122, 0.14); }
+    .f-node.active { border-color: var(--gold-light); background: rgba(122, 162, 255, 0.14); }
     .f-kicker { font-family: var(--font-mono); font-size: 0.55rem; text-transform: uppercase; color: var(--gold-light); margin-bottom: 2px; }
     .f-title { font-size: 0.7rem; font-weight: 600; color: #fff; line-height: 1.2; }
     .f-arrow { font-family: var(--font-mono); color: var(--gold-light); font-size: 0.8rem; }
-    .flow-log { font-family: var(--font-mono); font-size: 0.62rem; color: #d7c7b7; background: rgba(0,0,0,0.3); border-radius: 5px; padding: 6px 10px; display: flex; justify-content: space-between; }
-
-    /* FITFLOW luxury mock preview */
-    .fit-mock {
-      background: linear-gradient(145deg, #231712 0%, #3a261c 100%);
-      color: #f7f2ea; border-radius: 8px; padding: 18px;
-      aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: space-between;
-      border: 1px solid rgba(212, 169, 122, 0.28);
-    }
-    .fit-head { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.66rem; }
-    .fit-brand { color: var(--gold-light); font-weight: 600; letter-spacing: 0.14em; }
-    .fit-date { color: #cbb8a6; }
-    .fit-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .fit-stat { background: rgba(255,255,255,0.06); border: 1px solid rgba(212,169,122,0.16); border-radius: 6px; padding: 9px; }
-    .fit-stat strong { display: block; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: #fff; line-height: 1.1; }
-    .fit-stat span { font-family: var(--font-mono); font-size: 0.56rem; color: #cbb8a6; }
-    .fit-bars { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; align-items: end; height: 52px; }
-    .fit-bar { background: rgba(247, 242, 234, 0.18); border-radius: 3px 3px 0 0; }
-    .fit-bar.hi { background: var(--gold-light); }
+    .flow-log { font-family: var(--font-mono); font-size: 0.62rem; color: #cbd5e1; background: rgba(0,0,0,0.32); border-radius: 5px; padding: 6px 10px; display: flex; justify-content: space-between; }
 
     .phone-stage {
       background: var(--bg-alt); border: 1px solid var(--line); border-radius: 8px;
       padding: 16px; display: flex; align-items: center; justify-content: center; gap: 18px;
       aspect-ratio: 16 / 9; overflow: hidden;
     }
-    .phone-bezel { width: 108px; background: #1a110d; border-radius: 20px; padding: 5px; box-shadow: 0 14px 28px rgba(35, 23, 18, 0.25); flex-shrink: 0; }
+    .phone-bezel { width: 108px; background: #0d0f14; border-radius: 20px; padding: 5px; box-shadow: 0 14px 28px rgba(17, 19, 24, 0.25); flex-shrink: 0; }
     .phone-bezel img { width: 100%; border-radius: 15px; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; }
     .phone-notes { display: flex; flex-direction: column; gap: 8px; }
     .phone-stat strong { display: block; font-family: var(--font-display); font-size: 1.12rem; font-weight: 600; line-height: 1.1; }
@@ -694,12 +688,12 @@
     .book-dot { height: 6px; width: 18px; border-radius: 999px; background: var(--line-strong); transition: all 0.25s var(--ease); }
     .book-dot.active { width: 32px; background: var(--gold); }
 
-    /* ================= 6-STEP PROCESS (ESPRESSO BAND) ================= */
-    .dark-band { background: var(--espresso); color: #f6efe6; padding: 84px 0; }
+    /* ================= 6-STEP PROCESS (GRAPHITE BAND) ================= */
+    .dark-band { background: var(--espresso); color: #eef0f4; padding: 80px 0; }
     .dark-band .section-head { border-bottom-color: var(--espresso-line); }
     .dark-band .kicker { color: var(--gold-light); }
     .dark-band .section-title { color: #fff; }
-    .dark-band .section-note { color: #c7b4a2; max-width: 60ch; }
+    .dark-band .section-note { color: #a9b4c6; max-width: 60ch; }
 
     .proc-rail { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 26px; }
     .proc-rail::before { content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 1.5px; background: rgba(255,255,255,0.14); }
@@ -709,12 +703,12 @@
     .proc-dot {
       width: 36px; height: 36px; border-radius: 50%;
       background: var(--espresso-2); border: 1.5px solid rgba(255,255,255,0.24);
-      color: #d7c7b7; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
+      color: #cbd5e1; font-family: var(--font-mono); font-size: 0.74rem; font-weight: 600;
       display: inline-flex; align-items: center; justify-content: center;
       transition: all 0.24s var(--ease);
     }
-    .proc-tab.active .proc-dot, .proc-tab:hover .proc-dot { background: var(--gold-light); color: #1a110d; border-color: var(--gold-light); }
-    .proc-tab-label { font-size: 0.78rem; font-weight: 500; color: #c7b4a2; line-height: 1.3; }
+    .proc-tab.active .proc-dot, .proc-tab:hover .proc-dot { background: var(--gold-light); color: #0b0d11; border-color: var(--gold-light); }
+    .proc-tab-label { font-size: 0.78rem; font-weight: 500; color: #a9b4c6; line-height: 1.3; }
     .proc-tab.active .proc-tab-label, .proc-tab:hover .proc-tab-label { color: #fff; }
 
     .proc-detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -726,9 +720,9 @@
     .proc-card.active { border-color: var(--gold-light); transform: translateY(-3px); }
     .proc-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-family: var(--font-mono); font-size: 0.68rem; }
     .proc-card-step { color: var(--gold-light); text-transform: uppercase; letter-spacing: 0.08em; }
-    .proc-card-tag { padding: 2px 8px; border-radius: 999px; background: rgba(212, 169, 122, 0.14); color: var(--gold-light); font-size: 0.64rem; }
+    .proc-card-tag { padding: 2px 8px; border-radius: 999px; background: rgba(122, 162, 255, 0.14); color: var(--gold-light); font-size: 0.64rem; }
     .proc-card h3 { font-family: var(--font-display); font-size: 1.32rem; font-weight: 600; color: #fff; margin-bottom: 6px; }
-    .proc-card p { font-size: 0.87rem; color: #c7b4a2; line-height: 1.6; }
+    .proc-card p { font-size: 0.87rem; color: #a9b4c6; line-height: 1.6; }
 
     /* ================= SIMPLE NON-TECH CAPABILITIES ================= */
     .simple-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
@@ -748,7 +742,7 @@
       border-radius: 10px; padding: 28px; display: flex; flex-direction: column; gap: 14px;
       transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
     }
-    .price-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(35, 23, 18, 0.08); }
+    .price-card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(17, 19, 24, 0.08); }
     .price-card.featured { border: 1.5px solid var(--gold); position: relative; }
     .price-badge {
       position: absolute; top: -11px; right: 20px;
@@ -769,16 +763,20 @@
     .chat-shell {
       background: var(--surface); border: 1px solid var(--line-strong);
       border-radius: 12px; overflow: hidden;
-      box-shadow: 0 20px 50px rgba(35, 23, 18, 0.1);
+      box-shadow: 0 20px 50px rgba(17, 19, 24, 0.1);
     }
-    .chat-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: var(--espresso); color: #f7f2ea; }
+    .chat-head { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; background: var(--espresso); color: #f8fafc; }
     .chat-head strong { font-family: var(--font-display); font-size: 1.15rem; font-weight: 600; letter-spacing: 0.02em; }
     .chat-live { font-family: var(--font-mono); font-size: 0.7rem; color: var(--gold-light); }
     .chat-body { padding: 18px; min-height: 220px; max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
     .msg { max-width: 86%; padding: 10px 14px; border-radius: 10px; font-size: 0.88rem; line-height: 1.55; white-space: pre-line; }
     .msg-bot { align-self: flex-start; background: var(--bg-alt); color: var(--ink); }
-    .msg-user { align-self: flex-end; background: var(--espresso); color: #f7f2ea; }
-    html[data-theme="dark"] .msg-user { background: var(--gold-light); color: #1a110d; }
+    .msg-user { align-self: flex-end; background: var(--espresso); color: #f8fafc; }
+    html[data-theme="dark"] .msg-user { background: var(--gold-light); color: #0b0d11; }
+    .msg-typing { display: inline-flex; gap: 4px; align-items: center; padding: 12px 16px; }
+    .msg-typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--ink-muted); animation: pulseDot 1s infinite; }
+    .msg-typing span:nth-child(2) { animation-delay: 0.18s; }
+    .msg-typing span:nth-child(3) { animation-delay: 0.36s; }
     .chat-prompts { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--bg); }
     .chip { padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--surface); font-size: 0.78rem; color: var(--ink-soft); transition: all 0.15s ease; }
     .chip:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
@@ -808,7 +806,7 @@
     }
     .faq-item[open] {
       border-color: var(--gold);
-      box-shadow: 0 10px 26px rgba(35, 23, 18, 0.06);
+      box-shadow: 0 10px 26px rgba(17, 19, 24, 0.06);
     }
     .faq-item summary {
       padding: 16px 0; cursor: pointer; font-weight: 600; font-size: 0.93rem;
@@ -835,10 +833,10 @@
     }
     .score-card {
       background: var(--espresso);
-      color: #f7f2ea;
+      color: #eef0f4;
       border-radius: 14px;
       padding: 28px;
-      border: 1px solid rgba(212, 169, 122, 0.28);
+      border: 1px solid rgba(122, 162, 255, 0.28);
       position: sticky;
       top: 90px;
     }
@@ -868,19 +866,21 @@
     }
     .score-bar-fill {
       height: 100%;
-      width: 0%;
+      width: 100%;
       border-radius: 999px;
       background: var(--gold-light);
-      transition: width 0.35s var(--ease);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.35s var(--ease);
     }
     .score-msg {
       font-size: 0.9rem;
-      color: #d7c7b7;
+      color: #cbd5e1;
       line-height: 1.55;
       margin-bottom: 20px;
     }
-    .score-card .btn { width: 100%; background: var(--gold-light); color: #1a110d; }
-    .score-card .btn:hover { background: #fff; color: #1a110d; }
+    .score-card .btn { width: 100%; background: var(--gold-light); color: #0b0d11; }
+    .score-card .btn:hover { background: #fff; color: #0b0d11; }
     .crit-list { display: flex; flex-direction: column; gap: 10px; }
     .crit-item {
       display: flex; align-items: flex-start; gap: 14px;
@@ -891,7 +891,7 @@
     .crit-item:hover { border-color: var(--gold); }
     .crit-item input {
       width: 18px; height: 18px; margin-top: 3px;
-      accent-color: #8c5a32; flex-shrink: 0; cursor: pointer;
+      accent-color: var(--gold); flex-shrink: 0; cursor: pointer;
     }
     .crit-item strong { display: block; font-size: 0.93rem; color: var(--ink); line-height: 1.3; }
     .crit-item span { display: block; font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px; }
@@ -926,21 +926,20 @@
     .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gold); }
     .field textarea { min-height: 86px; resize: vertical; }
 
-    /* ================= FOOTER (4-COL ESPRESSO) ================= */
-    .site-footer { background: var(--espresso-deep); color: #d7c7b7; padding: 60px 0 32px; font-size: 0.9rem; }
-    .footer-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 38px; padding-bottom: 38px; border-bottom: 1px solid var(--espresso-line); }
+    /* ================= FOOTER (4-COL GRAPHITE) ================= */
+    .site-footer { background: var(--espresso-deep); color: #cbd5e1; padding: 56px 0 28px; font-size: 0.9rem; }
+    .footer-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 38px; padding-bottom: 36px; border-bottom: 1px solid var(--espresso-line); }
     .footer-brand { font-family: var(--font-display); font-size: 1.65rem; font-weight: 700; color: #fff; margin-bottom: 12px; display: inline-flex; align-items: center; gap: 10px; letter-spacing: 0.03em; }
-    .footer-brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 6px; border: 1px solid var(--gold-light); color: var(--gold-light); font-family: var(--font-display); font-size: 1rem; font-weight: 700; }
-    .footer-desc { font-size: 0.87rem; line-height: 1.66; color: #b9a491; max-width: 34ch; margin-bottom: 16px; }
-    .footer-status { font-family: var(--font-mono); font-size: 0.76rem; color: #eadcc9; display: inline-flex; align-items: center; gap: 8px; }
+    .footer-desc { font-size: 0.87rem; line-height: 1.66; color: #94a3b8; max-width: 34ch; margin-bottom: 16px; }
+    .footer-status { font-family: var(--font-mono); font-size: 0.76rem; color: #e2e8f0; display: inline-flex; align-items: center; gap: 8px; }
     .footer-col h4 { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold-light); margin-bottom: 14px; }
     .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
-    .footer-col a { color: #b9a491; transition: color 0.15s ease; overflow-wrap: anywhere; }
+    .footer-col a { color: #94a3b8; transition: color 0.15s ease; overflow-wrap: anywhere; }
     .footer-col a:hover { color: #fff; }
-    .footer-bottom { padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.78rem; color: #8c7765; }
+    .footer-bottom { padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.78rem; color: #64748b; }
 
     /* Lightbox */
-    .lightbox { position: fixed; inset: 0; z-index: 500; background: rgba(26, 17, 13, 0.86); display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(6px); }
+    .lightbox { position: fixed; inset: 0; z-index: 500; background: rgba(11, 13, 17, 0.86); display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(6px); }
     .lightbox.open { display: flex; }
     .lb-box { max-width: 960px; width: 100%; background: var(--surface); border-radius: 10px; overflow: hidden; border: 1px solid var(--line-strong); }
     .lb-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid var(--line); font-size: 0.9rem; font-weight: 600; }
@@ -958,6 +957,7 @@
     @media (max-width: 980px) {
       .wrap { padding: 0 20px; }
       .nav-links { display: none; }
+      .mobile-subnav { display: flex; }
       .hero { padding: 68px 0 60px; }
       .demo-grid, .contact-grid, .check-grid { grid-template-columns: 1fr; gap: 28px; }
       .score-card { position: static; }
@@ -1000,11 +1000,11 @@
       .ind-item { width: auto; padding: 6px 10px; font-size: 0.76rem; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; }
       .ind-item::after { display: none; }
 
-      /* 6-Step Process: only show ACTIVE card on mobile (tap circles 01-06) */
-      .proc-rail { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 16px; }
-      .proc-tab { align-items: center; text-align: center; gap: 4px; }
+      /* 6-Step Process: show ACTIVE card + compact labels under circles */
+      .proc-rail { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-bottom: 16px; }
+      .proc-tab { align-items: center; text-align: center; gap: 5px; }
       .proc-dot { width: 32px; height: 32px; font-size: 0.7rem; }
-      .proc-tab-label { display: none; }
+      .proc-tab-label { display: block; font-size: 0.62rem; line-height: 1.2; max-width: 56px; }
       .proc-detail-grid { grid-template-columns: 1fr; }
       .proc-card { display: none; padding: 18px; }
       .proc-card.active { display: block; transform: none; }
@@ -1089,33 +1089,40 @@
       </a>
       <nav aria-label="Chính">
         <ul class="nav-links">
-          <li><a href="#services">Dịch vụ</a></li>
           <li><a href="#work">Mẫu</a></li>
+          <li><a href="#services">Dịch vụ</a></li>
           <li><a href="#process">Quy trình</a></li>
           <li><a href="#pricing">Bảng giá</a></li>
-          <li><a href="#demo">Chatbot</a></li>
           <li><a href="#faq">Hỏi đáp</a></li>
         </ul>
       </nav>
       <div class="header-actions">
-        <button class="theme-btn" id="themeToggle" type="button" aria-label="Đổi giao diện sáng tối">Dark</button>
-        <a class="btn btn-primary btn-sm" href="#contact">Nhận tư vấn</a>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="Đổi giao diện sáng tối">Tối</button>
+        <a class="btn btn-primary btn-sm" href="#contact">Nhận demo</a>
       </div>
     </div>
+    <nav class="mobile-subnav" aria-label="Điều hướng nhanh">
+      <a href="#work">Mẫu</a>
+      <a href="#services">Dịch vụ</a>
+      <a href="#process">Quy trình</a>
+      <a href="#pricing">Bảng giá</a>
+      <a href="#faq">Hỏi đáp</a>
+      <a class="m-zalo" href="https://zalo.me/0337244067" target="_blank" rel="noreferrer">Zalo ↗</a>
+    </nav>
   </header>
 
   <main id="main">
-    <!-- CLEAN LUXURY HERO (NO DEMO, NO PROOF STRIP) -->
+    <!-- CLEAN HERO -->
     <section class="hero" id="top">
       <div class="hero-aura" id="heroAura" aria-hidden="true"></div>
       <div class="wrap">
-        <p class="eyebrow hero-anim d1"><span class="eyebrow-dot"></span> Thiết kế Website &amp; Chatbot AI · Toàn quốc</p>
-        <h1 class="hero-anim d2">Website <em>tinh tế</em> &amp; chatbot chăm sóc khách 24/7.</h1>
+        <p class="eyebrow hero-anim d1"><span class="eyebrow-dot"></span> Demo miễn phí trong 48 giờ · Toàn quốc</p>
+        <h1 class="hero-anim d2">Website <em>tinh tế</em> &amp; trợ lý tự trả lời khách 24/7.</h1>
         <p class="hero-lead hero-anim d3">
-          Vince đồng hành cùng <strong>Spa, Café, Nhà hàng, Khách sạn &amp; Doanh nghiệp vừa và nhỏ</strong> trên toàn quốc — thiết kế riêng theo bản sắc thương hiệu, dễ dùng trên điện thoại và sở hữu trọn đời mã nguồn.
+          Dành cho <strong>Spa, Café, Nhà hàng, Khách sạn &amp; Doanh nghiệp</strong> trên toàn quốc — hiển thị đẹp trên điện thoại, dễ tự sửa giá và sở hữu trọn đời.
         </p>
         <div class="hero-actions hero-anim d4">
-          <a class="btn btn-primary" href="#contact">Nhận báo giá &amp; demo miễn phí</a>
+          <a class="btn btn-zalo" href="https://zalo.me/0337244067" target="_blank" rel="noreferrer">Nhắn Zalo nhận demo 48h ↗</a>
           <a class="btn btn-ghost" href="#work">Xem các mẫu</a>
         </div>
       </div>
@@ -1125,19 +1132,19 @@
     <div class="marquee-band" aria-hidden="true">
       <div class="marquee-track">
         <span class="marquee-item">Website Doanh Nghiệp</span>
-        <span class="marquee-item">Landing Page Chuyển Đổi</span>
+        <span class="marquee-item">Trang Đích Quảng Cáo</span>
         <span class="marquee-item">Menu Số QR</span>
-        <span class="marquee-item">Chatbot AI 24/7</span>
-        <span class="marquee-item">Web Application</span>
+        <span class="marquee-item">Trợ Lý AI 24/7</span>
+        <span class="marquee-item">Đặt Lịch Online</span>
         <span class="marquee-item">App Di Động</span>
-        <span class="marquee-item">Hỗ Trợ Toàn Quốc</span>
+        <span class="marquee-item">Demo Miễn Phí 48h</span>
         <span class="marquee-item">Website Doanh Nghiệp</span>
-        <span class="marquee-item">Landing Page Chuyển Đổi</span>
+        <span class="marquee-item">Trang Đích Quảng Cáo</span>
         <span class="marquee-item">Menu Số QR</span>
-        <span class="marquee-item">Chatbot AI 24/7</span>
-        <span class="marquee-item">Web Application</span>
+        <span class="marquee-item">Trợ Lý AI 24/7</span>
+        <span class="marquee-item">Đặt Lịch Online</span>
         <span class="marquee-item">App Di Động</span>
-        <span class="marquee-item">Hỗ Trợ Toàn Quốc</span>
+        <span class="marquee-item">Demo Miễn Phí 48h</span>
       </div>
     </div>
 
@@ -1193,50 +1200,50 @@
               </div>
             </article>
 
-            <article class="case" data-cats="web ai" data-title="VinceAutoN8N">
+            <article class="case" data-cats="web ai" data-title="Trợ lý AI 24/7">
               <div class="flow-mock" aria-label="Mô phỏng luồng chatbot tự động">
-                <div class="flow-top"><span>VINCE · AI WORKFLOW</span><span class="flow-live">Active</span></div>
+                <div class="flow-top"><span>VINCE · TỰ ĐỘNG HÓA</span><span class="flow-live">Đang chạy</span></div>
                 <div class="flow-nodes">
-                  <div class="f-node"><div class="f-kicker">01 Trigger</div><div class="f-title">Khách nhắn Zalo / Web</div></div>
+                  <div class="f-node"><div class="f-kicker">01 Khách nhắn</div><div class="f-title">Zalo / Website</div></div>
                   <div class="f-arrow">→</div>
-                  <div class="f-node active"><div class="f-kicker">02 AI Router</div><div class="f-title">Trả lời giá &amp; lịch trống</div></div>
+                  <div class="f-node active"><div class="f-kicker">02 Trợ lý AI</div><div class="f-title">Báo giá &amp; lịch trống</div></div>
                   <div class="f-arrow">→</div>
-                  <div class="f-node"><div class="f-kicker">03 Action</div><div class="f-title">Lưu lịch &amp; báo lễ tân</div></div>
+                  <div class="f-node"><div class="f-kicker">03 Lưu tự động</div><div class="f-title">Ghi lịch &amp; báo lễ tân</div></div>
                 </div>
-                <div class="flow-log"><span>Trả lời tự động 24/7</span><span>VI / EN</span></div>
+                <div class="flow-log"><span>Trả lời tự động 24/7</span><span>Việt / Anh</span></div>
               </div>
               <div class="case-body">
                 <div class="case-head-row"><span class="case-num">02</span><span class="case-year">Mẫu AI &amp; Chatbot</span></div>
-                <h3>VinceAutoN8N</h3>
-                <p class="case-kind">Chatbot AI &amp; Tự động hóa chăm sóc khách</p>
-                <p class="case-copy">Tự động trả lời ngoài giờ theo bảng giá riêng của tiệm và gửi thông tin đặt lịch thẳng về Zalo / Google Sheet.</p>
+                <h3>Trợ lý AI tự động 24/7</h3>
+                <p class="case-kind">Trực tin nhắn &amp; gom lịch hẹn ngoài giờ</p>
+                <p class="case-copy">Tự động trả lời theo bảng giá riêng của tiệm và gửi thông tin đặt lịch thẳng về Zalo / Google Sheet.</p>
                 <ul class="case-points">
                   <li>Hỗ trợ tự nhiên cả tiếng Việt lẫn tiếng Anh</li>
                   <li>Giảm bỏ sót khách buổi tối &amp; cuối tuần</li>
                 </ul>
                 <div class="case-actions">
-                  <a class="btn btn-primary btn-sm" href="#demo">Hỏi thử chatbot</a>
+                  <a class="btn btn-primary btn-sm" href="#demo">Hỏi thử trợ lý</a>
                   <a class="btn btn-ghost btn-sm" href="#contact">Nhận tư vấn</a>
                 </div>
               </div>
             </article>
 
-            <article class="case" data-cats="web ai" data-title="UTH Attendance System">
+            <article class="case" data-cats="web ai" data-title="Quản lý & duyệt đơn">
               <div class="media-frame">
-                <img src="assets/uth_attendance_demo.png" alt="Mẫu giao diện quản trị UTH Attendance" />
+                <img src="assets/uth_attendance_demo.png" alt="Mẫu giao diện quản lý và duyệt đơn" />
               </div>
               <div class="case-body">
                 <div class="case-head-row"><span class="case-num">03</span><span class="case-year">Mẫu web quản trị</span></div>
-                <h3>UTH Attendance System</h3>
-                <p class="case-kind">Hệ thống quản lý, duyệt yêu cầu &amp; báo cáo</p>
-                <p class="case-copy">Mẫu web app phân quyền rõ ràng, báo cáo trực quan, duyệt đơn nhanh và nhận diện khuôn mặt AI.</p>
+                <h3>Quản lý lịch &amp; duyệt đơn</h3>
+                <p class="case-kind">Trang quản trị nội bộ &amp; xuất báo cáo nhanh</p>
+                <p class="case-copy">Mẫu hệ thống quản lý phân quyền rõ ràng, xem báo cáo trực quan và duyệt yêu cầu chỉ với một chạm.</p>
                 <ul class="case-points">
                   <li>Phù hợp doanh nghiệp quản lý ca làm &amp; lịch hẹn</li>
-                  <li>Xuất báo cáo Excel / CSV nhanh gọn</li>
+                  <li>Xuất báo cáo bảng tính nhanh gọn</li>
                 </ul>
                 <div class="case-actions">
-                  <button class="btn btn-primary btn-sm" type="button" data-zoom="assets/uth_attendance_demo.png" data-caption="UTH Attendance — Mẫu giao diện quản trị">Xem ảnh lớn</button>
-                  <a class="btn btn-ghost btn-sm" href="#contact">Tư vấn web app</a>
+                  <button class="btn btn-primary btn-sm" type="button" data-zoom="assets/uth_attendance_demo.png" data-caption="Mẫu giao diện quản trị & báo cáo">Xem ảnh lớn</button>
+                  <a class="btn btn-ghost btn-sm" href="#contact">Tư vấn web riêng</a>
                 </div>
               </div>
             </article>
@@ -1247,12 +1254,12 @@
                   <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
                   <span class="b-url">fitflow-training-delta.vercel.app</span>
                 </div>
-                <img src="assets/fitflow_demo.png" alt="FITFLOW Training Operating System — Giao diện thật" />
+                <img src="assets/fitflow_demo.png" alt="FITFLOW — Mẫu giao diện web thương hiệu hiện đại" />
               </div>
               <div class="case-body">
                 <div class="case-head-row"><span class="case-num">04</span><span class="case-year">Mẫu web thương hiệu</span></div>
                 <h3>FITFLOW</h3>
-                <p class="case-kind">Training Operating System &amp; Web App hiện đại</p>
+                <p class="case-kind">Website thương hiệu hiện đại &amp; tốc độ cao</p>
                 <p class="case-copy">Giao diện tối giản, sang trọng, tối ưu tốc độ trên điện thoại — giữ chân khách lâu hơn khi chạy quảng cáo.</p>
                 <ul class="case-points">
                   <li>Phù hợp Spa, Studio, Fitness, Café cao cấp</li>
@@ -1367,8 +1374,14 @@
             <p class="section-note">Bấm vào ngành nghề bất kỳ để điền sẵn nhu cầu tư vấn ở cuối trang.</p>
           </div>
         </div>
+        <div class="ind-tabs" role="tablist" aria-label="Nhóm ngành nghề">
+          <button class="ind-tab active" type="button" data-ind-cat="beauty">Làm đẹp &amp; Du lịch</button>
+          <button class="ind-tab" type="button" data-ind-cat="fnb">F&amp;B &amp; Bán lẻ</button>
+          <button class="ind-tab" type="button" data-ind-cat="realestate">BĐS &amp; Xây dựng</button>
+          <button class="ind-tab" type="button" data-ind-cat="biz">Giáo dục &amp; Doanh nghiệp</button>
+        </div>
         <div class="ind-grid reveal">
-          <div class="ind-col">
+          <div class="ind-col" data-ind-group="beauty">
             <h4>Làm đẹp &amp; Y tế</h4>
             <ul class="ind-list">
               <li><button class="ind-item" type="button" data-ind="Website Spa & Wellness">Website Spa &amp; Wellness</button></li>
@@ -1376,6 +1389,8 @@
               <li><button class="ind-item" type="button" data-ind="Website Nha khoa">Website nha khoa</button></li>
               <li><button class="ind-item" type="button" data-ind="Website Phòng khám">Website phòng khám</button></li>
             </ul>
+          </div>
+          <div class="ind-col" data-ind-group="beauty">
             <h4>Du lịch &amp; Lưu trú</h4>
             <ul class="ind-list">
               <li><button class="ind-item" type="button" data-ind="Website Khách sạn & Suites">Website khách sạn / Suites</button></li>
@@ -1384,25 +1399,32 @@
             </ul>
           </div>
 
-          <div class="ind-col">
-            <h4>F&amp;B &amp; Bán lẻ</h4>
+          <div class="ind-col" data-ind-group="fnb" hidden>
+            <h4>Café &amp; Nhà hàng</h4>
             <ul class="ind-list">
-              <li><button class="ind-item" type="button" data-ind="Website Café & Menu QR">Website Café &amp; Menu QR</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Café & Menu QR" data-service="Menu số QR">Website Café &amp; Menu QR</button></li>
               <li><button class="ind-item" type="button" data-ind="Website Nhà hàng song ngữ">Website nhà hàng song ngữ</button></li>
-              <li><button class="ind-item" type="button" data-ind="Website Thời trang">Website thời trang</button></li>
-              <li><button class="ind-item" type="button" data-ind="Website Mỹ phẩm">Website mỹ phẩm</button></li>
-              <li><button class="ind-item" type="button" data-ind="Website Thủ công mỹ nghệ">Website thủ công mỹ nghệ</button></li>
+            </ul>
+          </div>
+          <div class="ind-col" data-ind-group="fnb" hidden>
+            <h4>Bán lẻ &amp; Thương hiệu</h4>
+            <ul class="ind-list">
+              <li><button class="ind-item" type="button" data-ind="Website Thời trang" data-service="Website bán hàng">Website thời trang</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Mỹ phẩm" data-service="Website bán hàng">Website mỹ phẩm</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Thủ công mỹ nghệ" data-service="Website bán hàng">Website thủ công mỹ nghệ</button></li>
             </ul>
           </div>
 
-          <div class="ind-col">
-            <h4>Bất động sản &amp; Xây dựng</h4>
+          <div class="ind-col" data-ind-group="realestate" hidden>
+            <h4>Bất động sản &amp; Kiến trúc</h4>
             <ul class="ind-list">
               <li><button class="ind-item" type="button" data-ind="Website Bất động sản">Website bất động sản</button></li>
               <li><button class="ind-item" type="button" data-ind="Website Nội thất">Website nội thất</button></li>
               <li><button class="ind-item" type="button" data-ind="Website Kiến trúc">Website kiến trúc</button></li>
               <li><button class="ind-item" type="button" data-ind="Website Xây dựng">Website xây dựng</button></li>
             </ul>
+          </div>
+          <div class="ind-col" data-ind-group="realestate" hidden>
             <h4>Ô tô &amp; Thiết bị</h4>
             <ul class="ind-list">
               <li><button class="ind-item" type="button" data-ind="Website Ô tô - Xe máy">Website ô tô – xe máy</button></li>
@@ -1410,11 +1432,16 @@
             </ul>
           </div>
 
-          <div class="ind-col">
-            <h4>Giáo dục &amp; Doanh nghiệp</h4>
+          <div class="ind-col" data-ind-group="biz" hidden>
+            <h4>Giáo dục</h4>
             <ul class="ind-list">
               <li><button class="ind-item" type="button" data-ind="Website Trường học">Website trường học</button></li>
               <li><button class="ind-item" type="button" data-ind="Website Khóa học / E-learning">Website khóa học online</button></li>
+            </ul>
+          </div>
+          <div class="ind-col" data-ind-group="biz" hidden>
+            <h4>Doanh nghiệp &amp; Cá nhân</h4>
+            <ul class="ind-list">
               <li><button class="ind-item" type="button" data-ind="Website Công ty luật">Website công ty luật</button></li>
               <li><button class="ind-item" type="button" data-ind="Website Tin tức & Blog">Website tin tức / Blog</button></li>
               <li><button class="ind-item" type="button" data-ind="Website Cá nhân / Portfolio">Website cá nhân</button></li>
@@ -1500,7 +1527,7 @@
     </section>
 
     <!-- ADD-ON SERVICES -->
-    <section class="section section-alt" style="padding: 56px 0;">
+    <section class="section section-alt" id="addons" style="padding: 56px 0;">
       <div class="wrap">
         <div class="section-head reveal" style="margin-bottom: 24px; padding-bottom: 16px;">
           <div>
@@ -1666,7 +1693,7 @@
               <li>Song ngữ Việt – Anh, chuẩn điện thoại</li>
               <li>Nút gọi nhanh, Zalo, Google Maps</li>
             </ul>
-            <a class="btn btn-ghost" href="#contact">Nhận tư vấn</a>
+            <a class="btn btn-ghost" href="#contact" data-pick-service="Menu số QR">Chọn gói này</a>
           </article>
           <article class="price-card featured reveal">
             <span class="price-badge">Được chọn nhiều</span>
@@ -1679,7 +1706,7 @@
               <li>Tự lưu SĐT đặt lịch về Google Sheet / Zalo</li>
               <li>Sở hữu 100% mã nguồn &amp; bảo hành 6 tháng</li>
             </ul>
-            <a class="btn btn-primary" href="#contact">Đặt demo miễn phí</a>
+            <a class="btn btn-primary" href="#contact" data-pick-service="Chatbot AI 24/7">Đặt demo miễn phí</a>
           </article>
           <article class="price-card reveal">
             <div class="price-name">Web App / App riêng</div>
@@ -1690,7 +1717,7 @@
               <li>Tích hợp thanh toán QR hoặc AI riêng</li>
               <li>Bảo trì &amp; nâng cấp dài hạn</li>
             </ul>
-            <a class="btn btn-ghost" href="#contact">Trao đổi yêu cầu</a>
+            <a class="btn btn-ghost" href="#contact" data-pick-service="Phần mềm đặt lịch / Quản lý riêng">Trao đổi yêu cầu</a>
           </article>
         </div>
       </div>
@@ -1710,14 +1737,17 @@
           <div class="reveal">
             <div class="c-row">
               <div><div class="c-label">Zalo / Điện thoại</div><div class="c-val">0337 244 067</div></div>
-              <button class="btn btn-ghost btn-sm" type="button" data-copy="0337244067">Sao chép SĐT</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <a class="btn btn-zalo btn-sm" href="https://zalo.me/0337244067" target="_blank" rel="noreferrer">Nhắn Zalo ↗</a>
+                <button class="btn btn-ghost btn-sm" type="button" data-copy="0337244067">Sao chép</button>
+              </div>
             </div>
             <div class="c-row">
               <div><div class="c-label">Email</div><div class="c-val">ungdothevinh4704@gmail.com</div></div>
               <button class="btn btn-ghost btn-sm" type="button" data-copy="ungdothevinh4704@gmail.com">Sao chép</button>
             </div>
             <div class="c-row">
-              <div><div class="c-label">Phạm vi phục vụ</div><div class="c-val">Toàn quốc (Online / 1-1 Zalo)</div></div>
+              <div><div class="c-label">Phạm vi phục vụ</div><div class="c-val">Toàn quốc (Demo miễn phí 48h)</div></div>
               <a class="btn btn-ghost btn-sm" href="mailto:ungdothevinh4704@gmail.com?subject=Tu%20van%20Vince">Gửi email</a>
             </div>
             <p class="copy-msg" id="copyFeedback" role="status"></p>
@@ -1725,25 +1755,29 @@
 
           <form class="form-stack reveal" id="inquiryForm">
             <div class="field">
-              <label for="bizName">Tên doanh nghiệp / quán</label>
+              <label for="bizName">Tên doanh nghiệp / quán *</label>
               <input id="bizName" type="text" placeholder="Ví dụ: DAHAN Spa" required />
+            </div>
+            <div class="field">
+              <label for="bizPhone">Số điện thoại / Zalo *</label>
+              <input id="bizPhone" type="tel" inputmode="tel" placeholder="Ví dụ: 0912 345 678" required />
             </div>
             <div class="field">
               <label for="bizService">Dịch vụ quan tâm</label>
               <select id="bizService" name="dich_vu">
                 <option>Thiết kế website doanh nghiệp</option>
-                <option>Thiết kế landing page</option>
+                <option>Thiết kế trang đích quảng cáo</option>
                 <option>Website bán hàng</option>
                 <option>Menu số QR</option>
-                <option>Web application</option>
                 <option>Chatbot AI 24/7</option>
-                <option>Tự động hóa quy trình (n8n)</option>
+                <option>Tự động hóa lịch hẹn &amp; báo cáo</option>
+                <option>Phần mềm đặt lịch / Quản lý riêng</option>
                 <option>App di động Android / QR</option>
               </select>
             </div>
             <div class="field">
-              <label for="bizNote">SĐT Zalo hoặc ghi chú</label>
-              <textarea id="bizNote" name="ghi_chu" placeholder="Để lại số Zalo hoặc link Fanpage để Vince gửi bản demo..."></textarea>
+              <label for="bizNote">Ghi chú thêm (không bắt buộc)</label>
+              <textarea id="bizNote" name="ghi_chu" placeholder="Link Fanpage, phong cách mong muốn hoặc câu hỏi của bạn..."></textarea>
             </div>
             <button class="btn btn-primary" type="submit" id="inquirySubmit">Gửi yêu cầu nhận demo ↗</button>
             <p class="form-status" id="formStatus" role="status"></p>
@@ -1833,7 +1867,7 @@
   <div class="lightbox" id="lightbox" aria-hidden="true">
     <div class="lb-box">
       <div class="lb-head"><span id="lbCaption">Ảnh mẫu</span><button class="theme-btn" id="lbClose" type="button">Đóng ✕</button></div>
-      <div class="lb-body"><img id="lbImg" src="" alt="" /></div>
+      <div class="lb-body"><img id="lbImg" alt="Ảnh xem phóng to" hidden /></div>
     </div>
   </div>
 
@@ -1842,7 +1876,7 @@
     const themeToggle = document.getElementById("themeToggle");
     function setTheme(t) {
       root.setAttribute("data-theme", t);
-      themeToggle.textContent = t === "dark" ? "Light" : "Dark";
+      themeToggle.textContent = t === "dark" ? "Sáng" : "Tối";
       try { localStorage.setItem("vince-theme", t); } catch {}
     }
     try {
@@ -1886,6 +1920,31 @@
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+
+    // Scroll-spy active nav link
+    const navAnchors = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+    const spyIO = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (!en.isIntersecting) return;
+        const id = "#" + en.target.id;
+        navAnchors.forEach(a => a.classList.toggle("is-current", a.getAttribute("href") === id));
+      });
+    }, { rootMargin: "-30% 0px -55% 0px" });
+    navAnchors.forEach(a => {
+      const target = document.querySelector(a.getAttribute("href"));
+      if (target) spyIO.observe(target);
+    });
+
+    // Industry 4-tab filter
+    const indTabs = document.querySelectorAll(".ind-tab");
+    const indGroups = document.querySelectorAll("[data-ind-group]");
+    indTabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        const cat = tab.dataset.indCat;
+        indTabs.forEach(t => t.classList.toggle("active", t === tab));
+        indGroups.forEach(g => g.hidden = g.dataset.indGroup !== cat);
+      });
+    });
 
     // 6-step process
     const procTabs = document.querySelectorAll(".proc-tab");
@@ -1975,44 +2034,58 @@
     });
     renderDots(); updateBookUI();
 
-    // Real Interactive Chatbot (plain, non-tech Vietnamese — VI & EN)
+    // Real Interactive Chatbot (handles accented & unaccented Vietnamese + EN)
     const chatBody = document.getElementById("chatMessages");
     const chatInput = document.getElementById("chatInput");
+    function normalizeVi(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .trim();
+    }
     function answerQuery(q) {
-      const s = q.toLowerCase();
-      if (/giá|chi phí|bao nhiêu|tiền|báo giá|price|cost/.test(s))
-        return "Chi phí tham khảo tại Vince (dễ hiểu, không phí ẩn):\n\n• 1 trang giới thiệu / quảng cáo hoặc Menu quét QR tại bàn: từ 2.5 triệu (5–7 ngày)\n• Web nhiều trang đầy đủ (giới thiệu, bảng giá, bản đồ) + Trợ lý tự trả lời khách 24/7: từ 5.5 triệu (7–12 ngày)\n• Hệ thống đặt lịch riêng hoặc App điện thoại: báo giá sau khi nghe nhu cầu\n\nĐã gồm hướng dẫn sử dụng & hỗ trợ qua Zalo. Nhắn 0337 244 067 để nhận báo giá đúng cho quán của bạn nhé!";
-      if (/bao lâu|thời gian|mấy ngày|nhanh|time|long/.test(s))
-        return "Tùy bạn chọn loại nào:\n• 1 trang giới thiệu / Menu QR: khoảng 5–7 ngày\n• Web đầy đủ + Trợ lý tự trả lời khách: khoảng 7–12 ngày\n\nBạn luôn được xem bản dùng thử trên điện thoại trước khi chốt làm tiếp!";
-      if (/menu|qr|cafe|cà phê|nhà hàng|restaurant/.test(s))
+      const s = normalizeVi(q);
+      if (/\b(gia|chi phi|bao nhieu|tien|bao gia|price|cost)\b/.test(s))
+        return "Chi phí tham khảo tại Vince (dễ hiểu, không phí ẩn):\n\n• 1 trang giới thiệu / quảng cáo hoặc Menu quét QR tại bàn: từ 2.5 triệu (5–7 ngày)\n• Web nhiều trang đầy đủ + Trợ lý tự trả lời khách 24/7: từ 5.5 triệu (7–12 ngày)\n• Hệ thống đặt lịch riêng hoặc App điện thoại: báo giá sau khi nghe nhu cầu\n\nNhắn Zalo https://zalo.me/0337244067 để nhận báo giá đúng cho quán của bạn nhé!";
+      if (/bao lau|thoi gian|may ngay|nhanh|time|long/.test(s))
+        return "Tùy bạn chọn loại nào:\n• 1 trang giới thiệu / Menu QR: khoảng 5–7 ngày\n• Web đầy đủ + Trợ lý tự trả lời khách: khoảng 7–12 ngày\n\nBạn luôn được xem bản dùng thử miễn phí trong 48 giờ trước khi chốt làm tiếp!";
+      if (/menu|qr|cafe|ca phe|nha hang|restaurant/.test(s))
         return "Có ạ! Khách chỉ cần đưa điện thoại quét mã QR tại bàn là xem ngay menu có ảnh đẹp (hỗ trợ cả tiếng Việt & tiếng Anh), không cần tải app.\n\nGiá tham khảo: từ 2.5 triệu — bạn có thể tự đổi giá món bất cứ lúc nào.";
-      if (/spa|khách sạn|hotel|đặt lịch|book/.test(s))
-        return "Rất phù hợp ạ! Vince làm trang xem bảng giá + bản đồ chỉ đường + trợ lý tự trả lời khách 24/7 (cả tiếng Việt lẫn tiếng Anh cho khách du lịch). Khách để lại SĐT là lễ tân nhận ngay qua Zalo / Google Sheet.";
-      if (/chatbot|ai|bot|tự động/.test(s))
+      if (/spa|khach san|hotel|dat lich|book/.test(s))
+        return "Rất phù hợp ạ! Vince làm trang xem bảng giá + bản đồ chỉ đường + trợ lý tự trả lời khách 24/7 (Việt & Anh). Khách để lại SĐT là lễ tân nhận ngay qua Zalo / Google Sheet.";
+      if (/chatbot|ai|bot|tu dong/.test(s))
         return "Hiểu đơn giản: đây là 'nhân viên trực tin nhắn 24/7' cho quán bạn.\n• Tự trả lời giá, giờ mở cửa, địa chỉ\n• Biết nói cả tiếng Việt & tiếng Anh\n• Lưu SĐT khách đặt lịch để sáng hôm sau bạn gọi chốt\n\nBạn chỉ cần sửa bảng giá trên Google Sheet là nó tự cập nhật ngay!";
-      if (/toàn quốc|ở đâu|hà nội|hội an|cần thơ|online|đà nẵng|sài gòn|tphcm/.test(s))
+      if (/toan quoc|o dau|ha noi|hoi an|can tho|online|da nang|sai gon|tphcm/.test(s))
         return "Vince nhận làm cho khách hàng trên toàn quốc qua Zalo hoặc gọi video.\nMình gửi link xem thử để bạn bấm ngay trên điện thoại, ưng ý mới làm tiếp và hỗ trợ từ xa lâu dài.";
-      if (/mã nguồn|source|sở hữu|bảo hành|sửa/.test(s))
+      if (/ma nguon|source|so huu|bao hanh|sua/.test(s))
         return "Làm xong bạn giữ toàn bộ quyền sử dụng (không bị khóa hay phụ thuộc ai).\n• Được hướng dẫn cách tự đổi giá, ảnh, giờ mở cửa\n• Hỗ trợ sửa lỗi miễn phí 6 tháng với gói web kèm trợ lý tự động.";
-      if (/liên hệ|zalo|sđt|số điện thoại|email|demo|contact/.test(s))
-        return "Bạn nhắn trực tiếp Zalo / gọi: 0337 244 067\nHoặc gửi email: ungdothevinh4704@gmail.com\n\nChỉ cần gửi tên quán + loại bạn cần làm, Vince gửi bản xem thử miễn phí trong 48 giờ!";
-      if (/hello|hi|chào|xin chào/.test(s))
-        return "Chào bạn! Mình là trợ lý của Vince. Bạn đang muốn làm:\n• Trang giới thiệu quán / công ty\n• Menu quét QR tại bàn\n• Trợ lý tự trả lời khách 24/7\n\nCứ gõ câu hỏi tự nhiên nhé!";
-      return "Cảm ơn bạn đã hỏi! Để Vince tư vấn đúng nhất cho \"" + q.slice(0, 60) + "\", bạn nhắn Zalo 0337 244 067 hoặc điền tên quán ở mục Liên hệ — mình phản hồi trong ngày bằng ngôn ngữ dễ hiểu nhất nhé!";
+      if (/lien he|zalo|sdt|so dien thoai|email|demo|contact/.test(s))
+        return "Bạn nhắn trực tiếp Zalo / gọi: 0337 244 067\nMở nhanh: https://zalo.me/0337244067\nEmail: ungdothevinh4704@gmail.com\n\nChỉ cần gửi tên quán + nhu cầu, Vince gửi bản xem thử miễn phí trong 48 giờ!";
+      if (/\b(hello|hi|chao|xin chao)\b/.test(s))
+        return "Chào bạn! Mình là trợ lý của Vince. Bạn đang muốn làm:\n• Trang giới thiệu quán / công ty\n• Menu quét QR tại bàn\n• Trợ lý tự trả lời khách 24/7\n\nCứ gõ câu hỏi tự nhiên (có dấu hay không dấu đều được) nhé!";
+      return "Cảm ơn bạn đã hỏi! Để Vince tư vấn đúng nhất cho \"" + q.slice(0, 60) + "\", bạn nhắn Zalo https://zalo.me/0337244067 hoặc để lại SĐT ở mục Liên hệ — mình phản hồi trong ngày nhé!";
+    }
+    function appendReplyWithTyping(targetBody, text) {
+      const u = document.createElement("div"); u.className = "msg msg-user"; u.textContent = text; targetBody.appendChild(u);
+      const t = document.createElement("div"); t.className = "msg msg-bot msg-typing"; t.innerHTML = "<span></span><span></span><span></span>";
+      targetBody.appendChild(t);
+      targetBody.scrollTop = targetBody.scrollHeight;
+      setTimeout(() => {
+        t.classList.remove("msg-typing");
+        t.textContent = answerQuery(text);
+        targetBody.scrollTop = targetBody.scrollHeight;
+      }, 280);
     }
     function sendChat(text) {
       const clean = text.trim();
       if (!clean) return;
-      const u = document.createElement("div"); u.className = "msg msg-user"; u.textContent = clean; chatBody.appendChild(u);
       chatInput.value = "";
-      chatBody.scrollTop = chatBody.scrollHeight;
-      setTimeout(() => {
-        const b = document.createElement("div"); b.className = "msg msg-bot"; b.textContent = answerQuery(clean); chatBody.appendChild(b);
-        chatBody.scrollTop = chatBody.scrollHeight;
-      }, 240);
+      appendReplyWithTyping(chatBody, clean);
     }
     document.getElementById("chatForm").addEventListener("submit", e => { e.preventDefault(); sendChat(chatInput.value); });
-    document.querySelectorAll(".chip").forEach(btn => btn.addEventListener("click", () => sendChat(btn.dataset.ask)));
+    document.querySelectorAll("#demo .chip").forEach(btn => btn.addEventListener("click", () => sendChat(btn.dataset.ask)));
 
     // Copy
     const copyMsg = document.getElementById("copyFeedback");
@@ -2042,26 +2115,29 @@
     function sendPopupChat(text) {
       const clean = text.trim();
       if (!clean) return;
-      const u = document.createElement("div"); u.className = "msg msg-user"; u.textContent = clean; popupBody.appendChild(u);
       popupInput.value = "";
-      popupBody.scrollTop = popupBody.scrollHeight;
-      setTimeout(() => {
-        const b = document.createElement("div"); b.className = "msg msg-bot"; b.textContent = answerQuery(clean); popupBody.appendChild(b);
-        popupBody.scrollTop = popupBody.scrollHeight;
-      }, 220);
+      appendReplyWithTyping(popupBody, clean);
     }
     document.getElementById("popupChatForm")?.addEventListener("submit", e => { e.preventDefault(); sendPopupChat(popupInput.value); });
     document.querySelectorAll(".popup-chip").forEach(btn => btn.addEventListener("click", () => sendPopupChat(btn.dataset.ask)));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && chatPopup?.classList.contains("open")) toggleChatPopup(false);
+    });
 
-    // Contact Form -> Direct Email via FormSubmit (free, no backend needed)
+    // Contact Form -> Direct Email via FormSubmit (required phone/Zalo)
     const formStatus = document.getElementById("formStatus");
     const inquirySubmit = document.getElementById("inquirySubmit");
     document.getElementById("inquiryForm").addEventListener("submit", async e => {
       e.preventDefault();
       const n = document.getElementById("bizName").value.trim();
+      const p = document.getElementById("bizPhone").value.trim();
       const s = document.getElementById("bizService").value;
       const g = document.getElementById("bizNote").value.trim();
-      if (!n) return;
+      if (!n || !p) {
+        formStatus.classList.add("err");
+        formStatus.textContent = "Vui lòng điền tên doanh nghiệp và số điện thoại / Zalo.";
+        return;
+      }
       inquirySubmit.disabled = true;
       inquirySubmit.textContent = "Đang gửi...";
       formStatus.classList.remove("err");
@@ -2071,33 +2147,61 @@
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
-            _subject: `[Yêu cầu demo Vince] ${n} — ${s}`,
+            _subject: `[Yêu cầu demo Vince] ${n} — ${p}`,
             _template: "table",
             "Doanh nghiệp": n,
+            "SĐT / Zalo": p,
             "Dịch vụ quan tâm": s,
-            "Zalo / Ghi chú": g || "(không ghi)"
+            "Ghi chú thêm": g || "(không ghi)"
           })
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         if (data.success === "false" || data.success === false) {
           formStatus.classList.add("err");
-          formStatus.textContent = "Biểu mẫu đang chờ kích hoạt lần đầu. Vui lòng nhắn Zalo 0337 244 067 hoặc thử lại sau ít phút!";
+          formStatus.innerHTML = 'Chưa gửi được lúc này — bạn nhắn nhanh qua <a href="https://zalo.me/0337244067" target="_blank" rel="noreferrer" style="text-decoration:underline;font-weight:600;">Zalo 0337 244 067</a> nhé!';
         } else {
-          formStatus.textContent = "Đã gửi yêu cầu thành công! Vince sẽ phản hồi qua Zalo / email sớm nhất.";
+          formStatus.textContent = "Đã gửi thành công! Vince sẽ nhắn Zalo / gọi lại cho bạn trong ngày.";
           e.target.reset();
         }
       } catch {
         formStatus.classList.add("err");
-        formStatus.textContent = "Không gửi trực tiếp được, đang mở ứng dụng email của bạn...";
-        window.location.href = `mailto:ungdothevinh4704@gmail.com?subject=${encodeURIComponent(`[Yêu cầu demo Vince] ${n} — ${s}`)}&body=${encodeURIComponent(`Chào Vince,\n\nDoanh nghiệp: ${n}\nDịch vụ: ${s}\nGhi chú: ${g}\n`)}`;
+        formStatus.innerHTML = 'Mất kết nối tạm thời — bạn bấm <a href="https://zalo.me/0337244067" target="_blank" rel="noreferrer" style="text-decoration:underline;font-weight:600;">nhắn Zalo 0337 244 067</a> để được hỗ trợ ngay nhé!';
       } finally {
         inquirySubmit.disabled = false;
         inquirySubmit.textContent = "Gửi yêu cầu nhận demo ↗";
       }
     });
 
-    // 8-Criteria Interactive Checklist
+    // Helper: non-destructive prefill into #contact
+    function prefillContact(message, serviceName) {
+      const note = document.getElementById("bizNote");
+      const sel = document.getElementById("bizService");
+      if (serviceName && sel) {
+        const opt = Array.from(sel.options).find(o => o.text.trim() === serviceName.trim());
+        if (opt) sel.value = opt.text;
+      }
+      if (note && message) {
+        const cur = note.value.trim();
+        note.value = cur && !cur.includes(message) ? `${cur}\n${message}` : (cur || message);
+      }
+      if (formStatus) {
+        formStatus.classList.remove("err");
+        formStatus.textContent = "Đã điền sẵn nhu cầu bên trên — chỉ cần thêm tên quán & số Zalo!";
+      }
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+      setTimeout(() => document.getElementById("bizPhone")?.focus({ preventScroll: true }), 480);
+    }
+
+    // Pricing package quick-select
+    document.querySelectorAll("[data-pick-service]").forEach(btn => {
+      btn.addEventListener("click", e => {
+        e.preventDefault();
+        prefillContact(`Quan tâm gói: ${btn.dataset.pickService}`, btn.dataset.pickService);
+      });
+    });
+
+    // 8-Criteria Interactive Checklist (GPU scaleX bar)
     const critChecks = Array.from(document.querySelectorAll("#critList input[type='checkbox']"));
     const scoreVal = document.getElementById("scoreVal");
     const scoreFill = document.getElementById("scoreFill");
@@ -2106,7 +2210,7 @@
       const checked = critChecks.filter(c => c.checked).length;
       critChecks.forEach(c => c.closest(".crit-item")?.classList.toggle("checked", c.checked));
       if (scoreVal) scoreVal.textContent = String(checked);
-      if (scoreFill) scoreFill.style.width = `${(checked / 8) * 100}%`;
+      if (scoreFill) scoreFill.style.transform = `scaleX(${checked / 8})`;
       if (scoreMsg) {
         if (checked === 0) scoreMsg.textContent = "Hãy tick các tiêu chí bên cạnh để xem đánh giá nhanh cho website của bạn.";
         else if (checked <= 3) scoreMsg.textContent = `Còn thiếu ${8 - checked} điểm quan trọng — website hiện tại dễ làm khách rời đi sớm.`;
@@ -2117,19 +2221,13 @@
     critChecks.forEach(c => c.addEventListener("change", updateAudit));
     document.getElementById("auditCta")?.addEventListener("click", () => {
       const checked = critChecks.filter(c => c.checked).length;
-      const note = document.getElementById("bizNote");
-      if (note) note.value = `Website hiện tại của mình đạt ${checked}/8 tiêu chí, nhờ Vince đánh giá & tư vấn miễn phí nhé!`;
-      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+      prefillContact(`Website hiện tại đạt ${checked}/8 tiêu chí, nhờ Vince đánh giá miễn phí.`);
     });
 
     // Industry quick-fill -> Contact form (no preview popup)
     document.querySelectorAll("[data-ind]").forEach(btn => {
       btn.addEventListener("click", () => {
-        const note = document.getElementById("bizNote");
-        const biz = document.getElementById("bizName");
-        if (note) note.value = `Mình muốn nhận tư vấn cho: ${btn.dataset.ind}`;
-        document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-        setTimeout(() => biz?.focus({ preventScroll: true }), 450);
+        prefillContact(`Quan tâm mẫu: ${btn.dataset.ind}`, btn.dataset.service || "");
       });
     });
 
@@ -2137,10 +2235,10 @@
     const lb = document.getElementById("lightbox");
     const lbImg = document.getElementById("lbImg");
     const lbCap = document.getElementById("lbCaption");
-    const closeLb = () => { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); lbImg.src = ""; };
+    const closeLb = () => { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); lbImg.removeAttribute("src"); lbImg.hidden = true; };
     document.querySelectorAll("[data-zoom]").forEach(btn => {
       btn.addEventListener("click", () => {
-        lbImg.src = btn.dataset.zoom; lbImg.alt = btn.dataset.caption || "Ảnh mẫu";
+        lbImg.hidden = false; lbImg.src = btn.dataset.zoom; lbImg.alt = btn.dataset.caption || "Ảnh mẫu";
         lbCap.textContent = btn.dataset.caption || "Ảnh mẫu";
         lb.classList.add("open"); lb.setAttribute("aria-hidden", "false");
       });
