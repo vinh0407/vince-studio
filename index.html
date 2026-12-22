@@ -673,6 +673,58 @@
     .f-arrow { font-family: var(--font-mono); color: var(--gold-light); font-size: 0.8rem; }
     .flow-log { font-family: var(--font-mono); font-size: 0.62rem; color: #cbd5e1; background: rgba(0,0,0,0.32); border-radius: 5px; padding: 6px 10px; display: flex; justify-content: space-between; }
 
+    /* Hospitality UI Preview Mocks (Spa & Menu QR VI/EN) */
+    .spa-mock, .qr-mock {
+      background: var(--surface); color: var(--ink); border-radius: 8px; padding: 14px 16px;
+      aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: space-between;
+      border: 1px solid var(--line-strong); overflow: hidden;
+    }
+    .mock-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+    .mock-brand { font-family: var(--font-display); font-size: 0.92rem; font-weight: 700; letter-spacing: 0.02em; }
+    .mock-tag { font-family: var(--font-mono); font-size: 0.6rem; padding: 2px 7px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); }
+    .mock-list { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+    .mock-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.78rem; padding: 5px 8px; border-radius: 6px; background: var(--bg-alt); }
+    .mock-row strong { font-weight: 600; color: var(--ink); }
+    .mock-row span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--gold); font-weight: 600; }
+    .mock-foot { display: flex; align-items: center; justify-content: space-between; font-size: 0.68rem; color: var(--ink-muted); padding-top: 6px; border-top: 1px solid var(--line); }
+    .mock-cta { background: var(--gold); color: #fff; padding: 3px 9px; border-radius: 5px; font-size: 0.66rem; font-weight: 600; }
+    .qr-lang-toggle { display: inline-flex; gap: 4px; }
+    .qr-lang-btn { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink-soft); }
+    .qr-lang-btn.active { background: var(--espresso); border-color: var(--espresso); color: #fff; }
+    html[data-theme="dark"] .qr-lang-btn.active { background: var(--gold-light); border-color: var(--gold-light); color: #0b0d11; }
+
+    /* Optional collapsible audit drawer */
+    .audit-drawer {
+      background: var(--surface); border: 1px solid var(--line-strong); border-radius: 12px; padding: 0 20px;
+    }
+    .audit-drawer summary {
+      padding: 18px 0; cursor: pointer; font-weight: 600; font-size: 0.98rem;
+      list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .audit-drawer summary::-webkit-details-marker { display: none; }
+    .audit-drawer summary::after {
+      content: "Mở kiểm tra +"; font-family: var(--font-mono); font-size: 0.74rem; color: var(--gold);
+      background: var(--gold-soft); padding: 4px 10px; border-radius: 999px; flex-shrink: 0;
+    }
+    .audit-drawer[open] summary::after { content: "Thu gọn −"; }
+    .audit-drawer-body { padding: 4px 0 22px; }
+
+    /* Inline chatbot controls & tappable Zalo button */
+    .chat-head-actions { display: inline-flex; align-items: center; gap: 8px; }
+    .chat-clear-btn { font-family: var(--font-mono); font-size: 0.64rem; color: #cbd5e1; padding: 3px 8px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.18); }
+    .chat-clear-btn:hover { color: #fff; border-color: rgba(255,255,255,0.45); }
+    .chat-zalo-btn {
+      display: inline-flex; align-items: center; gap: 5px; margin-top: 8px;
+      background: #0068ff; color: #fff !important; font-size: 0.78rem; font-weight: 600;
+      padding: 6px 12px; border-radius: 6px; text-decoration: none;
+    }
+    .chat-zalo-btn:hover { background: #0054cc; }
+
+    /* Form validation & Undo banner */
+    .field input.field-err, .field textarea.field-err { border-color: #c0392b; box-shadow: 0 0 0 3px rgba(192, 57, 43, 0.12); }
+    .field-hint { display: block; font-size: 0.76rem; color: #c0392b; margin-top: 4px; min-height: 1em; }
+    .undo-link { margin-left: 8px; text-decoration: underline; font-weight: 600; color: var(--gold); cursor: pointer; }
+
     .phone-stage {
       background: var(--bg-alt); border: 1px solid var(--line); border-radius: 8px;
       padding: 16px; display: flex; align-items: center; justify-content: center; gap: 18px;
@@ -697,8 +749,7 @@
 
     .proc-rail { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; margin-bottom: 26px; }
     .proc-rail::before { content: ""; position: absolute; left: 0; right: 0; top: 18px; height: 1.5px; background: rgba(255,255,255,0.14); }
-    .proc-rail-progress { position: absolute; left: 0; top: 18px; height: 1.5px; background: var(--gold-light); width: 100%; transform-origin: left; transform: scaleX(0); transition: transform 1.2s var(--ease); }
-    .dark-band.in .proc-rail-progress { transform: scaleX(1); }
+    .proc-rail-progress { position: absolute; left: 0; top: 18px; height: 1.5px; background: var(--gold-light); width: 100%; transform-origin: left; transform: scaleX(0); transition: transform 0.55s var(--ease); }
     .proc-tab { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; text-align: left; }
     .proc-dot {
       width: 36px; height: 36px; border-radius: 50%;
@@ -1166,7 +1217,7 @@
         </div>
 
         <div class="book-controls">
-          <span class="case-kind" id="bookCurrentTitle" style="margin: 0;">Đang xem: Smart Room Search</span>
+          <span class="case-kind" id="bookCurrentTitle" style="margin: 0;">Đang xem: Spa &amp; Wellness</span>
           <div class="book-nav">
             <button class="book-btn" id="bookPrev" type="button" aria-label="Mẫu trước">←</button>
             <span class="book-counter" id="bookCounter">01 / 05</span>
@@ -1176,32 +1227,90 @@
 
         <div class="book-viewport">
           <div class="book-track" id="bookTrack" tabindex="0" aria-label="Danh sách mẫu lướt ngang">
-            <article class="case is-active" data-cats="web mobile" data-title="Smart Room Search">
+            <article class="case is-active" data-cats="web" data-title="Spa & Wellness">
+              <div class="spa-mock" aria-label="Bố cục minh họa website Spa và đặt lịch">
+                <div class="mock-bar"><span class="mock-brand">Mộc An Spa</span><span class="mock-tag">Bố cục minh họa</span></div>
+                <div class="mock-list">
+                  <div class="mock-row"><strong>Massage trị liệu 60p</strong><span>350.000đ</span></div>
+                  <div class="mock-row"><strong>Chăm sóc da chuyên sâu</strong><span>490.000đ</span></div>
+                  <div class="mock-row"><strong>Gội đầu dưỡng sinh</strong><span>180.000đ</span></div>
+                </div>
+                <div class="mock-foot"><span>Mở cửa 9:00 – 21:00 · VI / EN</span><span class="mock-cta">Đặt lịch Zalo</span></div>
+              </div>
+              <div class="case-body">
+                <div class="case-head-row"><span class="case-num">01</span><span class="case-year">Mẫu Spa &amp; Thẩm mỹ</span></div>
+                <h3>Website Spa &amp; Đặt lịch</h3>
+                <p class="case-kind">Bảng giá rõ ràng · Gọi &amp; nhắn Zalo 1 chạm</p>
+                <p class="case-copy">Khách xem liệu trình, giá và giờ trống ngay trên điện thoại rồi để lại SĐT — lễ tân nhận thông báo tức thì.</p>
+                <ul class="case-points">
+                  <li>Hỗ trợ song ngữ Việt – Anh cho khách du lịch</li>
+                  <li>Tự sửa bảng giá nhanh qua Google Sheet</li>
+                </ul>
+                <div class="case-actions">
+                  <a class="btn btn-primary btn-sm" href="https://zalo.me/0337244067" target="_blank" rel="noreferrer">Nhận mẫu Spa 48h ↗</a>
+                  <button class="btn btn-ghost btn-sm" type="button" data-pick-service="Thiết kế website doanh nghiệp">Tư vấn gói này</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="case" data-cats="web mobile" data-title="Menu QR Song Ngữ">
+              <div class="qr-mock" id="qrMock" aria-label="Bố cục minh họa Menu QR song ngữ">
+                <div class="mock-bar">
+                  <span class="mock-brand" id="qrTitle">Cà Phê An · Bàn 04</span>
+                  <div class="qr-lang-toggle" role="group" aria-label="Đổi ngôn ngữ menu demo">
+                    <button class="qr-lang-btn active" type="button" data-qr-lang="vi">VI</button>
+                    <button class="qr-lang-btn" type="button" data-qr-lang="en">EN</button>
+                  </div>
+                </div>
+                <div class="mock-list" id="qrItems">
+                  <div class="mock-row"><strong>Cà phê muối đặc biệt</strong><span>45.000đ</span></div>
+                  <div class="mock-row"><strong>Trà đào cam sả</strong><span>52.000đ</span></div>
+                  <div class="mock-row"><strong>Bánh croissant bơ Pháp</strong><span>48.000đ</span></div>
+                </div>
+                <div class="mock-foot"><span id="qrNote">Bố cục minh họa · Không cần tải app</span><span class="mock-cta" id="qrBtn">Gọi món</span></div>
+              </div>
+              <div class="case-body">
+                <div class="case-head-row"><span class="case-num">02</span><span class="case-year">Mẫu Café &amp; Nhà hàng</span></div>
+                <h3>Menu Số QR Song Ngữ</h3>
+                <p class="case-kind">Bấm nút VI / EN bên cạnh để thử đổi ngôn ngữ ngay</p>
+                <p class="case-copy">Khách quét mã QR tại bàn là xem menu đẹp ngay trên điện thoại, tải nhanh trên 4G và không cần cài ứng dụng.</p>
+                <ul class="case-points">
+                  <li>Chủ quán tự đổi giá / hết món bất cứ lúc nào</li>
+                  <li>Giảm chi phí in lại menu khi cập nhật</li>
+                </ul>
+                <div class="case-actions">
+                  <a class="btn btn-primary btn-sm" href="https://zalo.me/0337244067" target="_blank" rel="noreferrer">Nhận mẫu Menu QR ↗</a>
+                  <button class="btn btn-ghost btn-sm" type="button" data-pick-service="Menu số QR">Chọn gói này</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="case" data-cats="web mobile" data-title="Smart Room Search">
               <div class="media-frame">
                 <div class="browser-bar">
                   <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
                   <span class="b-url">smart-room-search.vercel.app</span>
                 </div>
-                <img src="assets/smart_room_demo.png" alt="Mẫu Smart Room Search" />
+                <img src="assets/smart_room_demo.png" alt="Smart Room Search — Website thật có bản đồ chi nhánh" />
               </div>
               <div class="case-body">
-                <div class="case-head-row"><span class="case-num">01</span><span class="case-year">Mẫu web đặt lịch</span></div>
+                <div class="case-head-row"><span class="case-num">03</span><span class="case-year">Website thật</span></div>
                 <h3>Smart Room Search</h3>
-                <p class="case-kind">Web đặt lịch &amp; bản đồ nhiều chi nhánh</p>
-                <p class="case-copy">Mẫu web tối ưu điện thoại với bản đồ ghim vị trí, bộ lọc khu vực rõ ràng và tốc độ tải nhanh trên 4G.</p>
+                <p class="case-kind">Tìm kiếm, bản đồ vị trí &amp; lọc theo khu vực</p>
+                <p class="case-copy">Sản phẩm thật tối ưu cho điện thoại với bản đồ ghim vị trí, bộ lọc trực quan và trang duyệt yêu cầu riêng.</p>
                 <ul class="case-points">
-                  <li>Phù hợp chuỗi Spa, khách sạn &amp; đặt bàn nhiều cơ sở</li>
-                  <li>Trang quản trị duyệt yêu cầu riêng biệt</li>
+                  <li>Ứng dụng tốt cho chuỗi cơ sở &amp; lưu trú</li>
+                  <li>Tải nhanh trên cả máy tính lẫn 4G</li>
                 </ul>
                 <div class="case-actions">
-                  <a class="btn btn-primary btn-sm" href="https://smart-room-search.vercel.app" target="_blank" rel="noreferrer">Mở mẫu web ↗</a>
-                  <button class="btn btn-ghost btn-sm" type="button" data-zoom="assets/smart_room_demo.png" data-caption="Smart Room Search — Mẫu giao diện">Xem ảnh lớn</button>
+                  <a class="btn btn-primary btn-sm" href="https://smart-room-search.vercel.app" target="_blank" rel="noreferrer">Mở web thật ↗</a>
+                  <button class="btn btn-ghost btn-sm" type="button" data-zoom="assets/smart_room_demo.png" data-caption="Smart Room Search — Giao diện thật">Xem ảnh lớn</button>
                 </div>
               </div>
             </article>
 
             <article class="case" data-cats="web ai" data-title="Trợ lý AI 24/7">
-              <div class="flow-mock" aria-label="Mô phỏng luồng chatbot tự động">
+              <div class="flow-mock" aria-label="Mô phỏng luồng trợ lý tự động">
                 <div class="flow-top"><span>VINCE · TỰ ĐỘNG HÓA</span><span class="flow-live">Đang chạy</span></div>
                 <div class="flow-nodes">
                   <div class="f-node"><div class="f-kicker">01 Khách nhắn</div><div class="f-title">Zalo / Website</div></div>
@@ -1213,7 +1322,7 @@
                 <div class="flow-log"><span>Trả lời tự động 24/7</span><span>Việt / Anh</span></div>
               </div>
               <div class="case-body">
-                <div class="case-head-row"><span class="case-num">02</span><span class="case-year">Mẫu AI &amp; Chatbot</span></div>
+                <div class="case-head-row"><span class="case-num">04</span><span class="case-year">AI &amp; Tự động hóa</span></div>
                 <h3>Trợ lý AI tự động 24/7</h3>
                 <p class="case-kind">Trực tin nhắn &amp; gom lịch hẹn ngoài giờ</p>
                 <p class="case-copy">Tự động trả lời theo bảng giá riêng của tiệm và gửi thông tin đặt lịch thẳng về Zalo / Google Sheet.</p>
@@ -1223,27 +1332,7 @@
                 </ul>
                 <div class="case-actions">
                   <a class="btn btn-primary btn-sm" href="#demo">Hỏi thử trợ lý</a>
-                  <a class="btn btn-ghost btn-sm" href="#contact">Nhận tư vấn</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="case" data-cats="web ai" data-title="Quản lý & duyệt đơn">
-              <div class="media-frame">
-                <img src="assets/uth_attendance_demo.png" alt="Mẫu giao diện quản lý và duyệt đơn" />
-              </div>
-              <div class="case-body">
-                <div class="case-head-row"><span class="case-num">03</span><span class="case-year">Mẫu web quản trị</span></div>
-                <h3>Quản lý lịch &amp; duyệt đơn</h3>
-                <p class="case-kind">Trang quản trị nội bộ &amp; xuất báo cáo nhanh</p>
-                <p class="case-copy">Mẫu hệ thống quản lý phân quyền rõ ràng, xem báo cáo trực quan và duyệt yêu cầu chỉ với một chạm.</p>
-                <ul class="case-points">
-                  <li>Phù hợp doanh nghiệp quản lý ca làm &amp; lịch hẹn</li>
-                  <li>Xuất báo cáo bảng tính nhanh gọn</li>
-                </ul>
-                <div class="case-actions">
-                  <button class="btn btn-primary btn-sm" type="button" data-zoom="assets/uth_attendance_demo.png" data-caption="Mẫu giao diện quản trị & báo cáo">Xem ảnh lớn</button>
-                  <a class="btn btn-ghost btn-sm" href="#contact">Tư vấn web riêng</a>
+                  <button class="btn btn-ghost btn-sm" type="button" data-pick-service="Chatbot AI 24/7">Nhận tư vấn</button>
                 </div>
               </div>
             </article>
@@ -1254,10 +1343,10 @@
                   <span class="b-dot"></span><span class="b-dot"></span><span class="b-dot"></span>
                   <span class="b-url">fitflow-training-delta.vercel.app</span>
                 </div>
-                <img src="assets/fitflow_demo.png" alt="FITFLOW — Mẫu giao diện web thương hiệu hiện đại" />
+                <img src="assets/fitflow_demo.png" alt="FITFLOW — Website thật phong cách hiện đại" />
               </div>
               <div class="case-body">
-                <div class="case-head-row"><span class="case-num">04</span><span class="case-year">Mẫu web thương hiệu</span></div>
+                <div class="case-head-row"><span class="case-num">05</span><span class="case-year">Website thật</span></div>
                 <h3>FITFLOW</h3>
                 <p class="case-kind">Website thương hiệu hiện đại &amp; tốc độ cao</p>
                 <p class="case-copy">Giao diện tối giản, sang trọng, tối ưu tốc độ trên điện thoại — giữ chân khách lâu hơn khi chạy quảng cáo.</p>
@@ -1266,32 +1355,8 @@
                   <li>Hoạt động mượt trên cả máy tính lẫn điện thoại</li>
                 </ul>
                 <div class="case-actions">
-                  <a class="btn btn-primary btn-sm" href="https://fitflow-training-delta.vercel.app/" target="_blank" rel="noreferrer">Mở mẫu web ↗</a>
+                  <a class="btn btn-primary btn-sm" href="https://fitflow-training-delta.vercel.app/" target="_blank" rel="noreferrer">Mở web thật ↗</a>
                   <button class="btn btn-ghost btn-sm" type="button" data-zoom="assets/fitflow_demo.png" data-caption="FITFLOW — Giao diện thật">Xem ảnh lớn</button>
-                </div>
-              </div>
-            </article>
-
-            <article class="case" data-cats="mobile" data-title="PiggyBite">
-              <div class="phone-stage">
-                <div class="phone-bezel"><img src="assets/piggybite_demo.png" alt="Mẫu ứng dụng di động PiggyBite" /></div>
-                <div class="phone-notes">
-                  <div class="phone-stat"><strong>VietQR &amp; OCR</strong><span>Quét hóa đơn nhanh</span></div>
-                  <div class="phone-stat"><strong>Ổn định</strong><span>Dùng cả khi mất mạng</span></div>
-                </div>
-              </div>
-              <div class="case-body">
-                <div class="case-head-row"><span class="case-num">05</span><span class="case-year">Mẫu app di động</span></div>
-                <h3>PiggyBite</h3>
-                <p class="case-kind">Ứng dụng Android · Quét QR &amp; báo cáo</p>
-                <p class="case-copy">Mẫu app di động gọn nhẹ, quét mã thanh toán và hóa đơn tự động, hiển thị biểu đồ trực quan dễ nhìn.</p>
-                <ul class="case-points">
-                  <li>Mở rộng tốt thành app tích điểm &amp; đặt lịch riêng</li>
-                  <li>Thao tác một tay mượt mà</li>
-                </ul>
-                <div class="case-actions">
-                  <button class="btn btn-primary btn-sm" type="button" data-zoom="assets/piggybite_demo.png" data-caption="PiggyBite — Mẫu app di động">Xem ảnh lớn</button>
-                  <a class="btn btn-ghost btn-sm" href="#contact">Tư vấn app riêng</a>
                 </div>
               </div>
             </article>
@@ -1320,14 +1385,14 @@
           </article>
           <article class="svc-card reveal" id="svc-landing">
             <span class="svc-num">02</span>
-            <h3>Thiết kế landing page</h3>
-            <p>Trang đích tập trung chuyển đổi cho khai trương, khuyến mãi hoặc chạy quảng cáo.</p>
-            <div class="svc-fit">Ads · Ra mắt dịch vụ</div>
+            <h3>Trang đích quảng cáo</h3>
+            <p>1 trang tập trung chốt khách cho khai trương, khuyến mãi hoặc chạy quảng cáo.</p>
+            <div class="svc-fit">Quảng cáo · Ra mắt dịch vụ</div>
           </article>
           <article class="svc-card reveal" id="svc-shop">
             <span class="svc-num">03</span>
             <h3>Website bán hàng</h3>
-            <p>Danh mục sản phẩm, giỏ hàng và nhận đơn hàng trực tuyến nhanh gọn.</p>
+            <p>Danh mục sản phẩm, giỏ hàng và nhận đơn trực tuyến nhanh gọn.</p>
             <div class="svc-fit">Thời trang · Mỹ phẩm · Shop</div>
           </article>
           <article class="svc-card reveal" id="svc-qr">
@@ -1338,26 +1403,26 @@
           </article>
           <article class="svc-card reveal" id="svc-webapp">
             <span class="svc-num">05</span>
-            <h3>Web application</h3>
-            <p>Đặt lịch, quản lý ca làm, phân quyền quản trị và xuất báo cáo Excel/CSV.</p>
+            <h3>Phần mềm đặt lịch &amp; quản lý riêng</h3>
+            <p>Quản lý lịch hẹn, ca làm, phân quyền nhân viên và xuất báo cáo bảng tính.</p>
             <div class="svc-fit">Chuỗi cửa hàng · Nội bộ</div>
           </article>
           <article class="svc-card reveal" id="svc-chatbot">
             <span class="svc-num">06</span>
             <h3>Chatbot AI 24/7</h3>
             <p>Tư vấn giá, giờ trống, địa chỉ tự nhiên bằng tiếng Việt &amp; tiếng Anh ngoài giờ.</p>
-            <div class="svc-fit">Spa · Suites · Nhà hàng</div>
+            <div class="svc-fit">Spa · Khách sạn · Nhà hàng</div>
           </article>
           <article class="svc-card reveal" id="svc-auto">
             <span class="svc-num">07</span>
-            <h3>Tự động hóa quy trình</h3>
-            <p>Tự lưu SĐT đặt lịch về Google Sheet, gửi thông báo Zalo/email tự động kiểu n8n.</p>
+            <h3>Tự động hóa lịch hẹn &amp; báo cáo</h3>
+            <p>Tự lưu SĐT đặt lịch về Google Sheet và gửi thông báo Zalo/email tức thì.</p>
             <div class="svc-fit">CSKH · Vận hành · Báo cáo</div>
           </article>
           <article class="svc-card reveal" id="svc-mobile">
             <span class="svc-num">08</span>
             <h3>App di động Android / QR</h3>
-            <p>Ứng dụng gọn nhẹ cho quản lý nội bộ, quét VietQR, OCR hóa đơn &amp; tích điểm.</p>
+            <p>Ứng dụng gọn nhẹ cho quản lý nội bộ, quét mã thanh toán &amp; tích điểm khách.</p>
             <div class="svc-fit">Chuỗi dịch vụ · Nội bộ</div>
           </article>
         </div>
@@ -1369,9 +1434,9 @@
       <div class="wrap">
         <div class="section-head reveal" style="margin-bottom: 24px; padding-bottom: 18px;">
           <div>
-            <p class="kicker">Mẫu theo ngành nghề</p>
-            <h2 class="section-title">Chọn đúng phong cách cho lĩnh vực của bạn</h2>
-            <p class="section-note">Bấm vào ngành nghề bất kỳ để điền sẵn nhu cầu tư vấn ở cuối trang.</p>
+            <p class="kicker">Gợi ý theo ngành nghề</p>
+            <h2 class="section-title">Chọn nhanh ngành của bạn để điền sẵn tư vấn</h2>
+            <p class="section-note">Bấm vào lĩnh vực phù hợp — Vince sẽ điền sẵn nhu cầu ở khung liên hệ (không ghi đè nội dung bạn đang gõ).</p>
           </div>
         </div>
         <div class="ind-tabs" role="tablist" aria-label="Nhóm ngành nghề">
@@ -1507,165 +1572,129 @@
       </div>
     </section>
 
-    <!-- SIMPLE NON-TECH CAPABILITIES -->
-    <section class="section" id="tech">
+    <!-- ADD-ON & CORE SUPPORT (CONSOLIDATED) -->
+    <section class="section" id="addons" style="padding: 52px 0;">
       <div class="wrap">
-        <div class="section-head reveal">
+        <div class="section-head reveal" style="margin-bottom: 20px; padding-bottom: 14px;">
           <div>
-            <p class="kicker">Nền tảng dễ hiểu</p>
-            <h2 class="section-title">Bạn chỉ cần lo bán hàng, phần kỹ thuật để Vince lo</h2>
+            <p class="kicker">Vận hành trọn gói</p>
+            <h2 class="section-title">Bạn lo bán hàng, phần kỹ thuật để Vince lo</h2>
           </div>
         </div>
-        <div class="simple-grid stagger reveal">
-          <div class="simple-item"><strong>Chuẩn điện thoại</strong><span>Hiển thị đẹp, tải nhanh trên 4G</span></div>
-          <div class="simple-item"><strong>AI Chatbot 24/7</strong><span>Trả lời tiếng Việt &amp; Anh tự nhiên</span></div>
-          <div class="simple-item"><strong>Zalo &amp; Google Sheet</strong><span>Tự nhận &amp; lưu lịch hẹn tức thì</span></div>
-          <div class="simple-item"><strong>Chuẩn Google Maps</strong><span>Giúp khách dễ tìm thấy quán</span></div>
-          <div class="simple-item"><strong>Bảo mật &amp; sở hữu</strong><span>Bàn giao trọn quyền cho bạn</span></div>
+        <div class="addon-grid stagger reveal" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+          <div class="addon-card"><strong>Tên miền &amp; Bảo mật</strong><span>Cài sẵn địa chỉ riêng &amp; ổ khóa an toàn HTTPS.</span></div>
+          <div class="addon-card"><strong>Google Maps &amp; Tìm kiếm</strong><span>Giúp khách quanh quán dễ tìm thấy trên Google.</span></div>
+          <div class="addon-card"><strong>Zalo &amp; Google Sheet</strong><span>Tự nhận lịch hẹn &amp; đổi giá không cần biết code.</span></div>
+          <div class="addon-card"><strong>Bảo trì &amp; Hỗ trợ 1-1</strong><span>Sao lưu định kỳ, sửa lỗi nhanh qua Zalo toàn quốc.</span></div>
         </div>
       </div>
     </section>
 
-    <!-- ADD-ON SERVICES -->
-    <section class="section section-alt" id="addons" style="padding: 56px 0;">
+    <!-- OPTIONAL 8-CRITERIA AUDIT DRAWER -->
+    <section class="section section-alt" id="audit" style="padding: 28px 0;">
       <div class="wrap">
-        <div class="section-head reveal" style="margin-bottom: 24px; padding-bottom: 16px;">
-          <div>
-            <p class="kicker">Dịch vụ đi kèm</p>
-            <h2 class="section-title">Hỗ trợ website vận hành trọn gói</h2>
+        <details class="audit-drawer">
+          <summary>Đã có website? Tự kiểm tra nhanh 8 tiêu chí (tùy chọn)</summary>
+          <div class="audit-drawer-body">
+            <div class="check-grid">
+              <div class="score-card">
+                <div class="score-kicker">Website hiện tại đạt</div>
+                <div class="score-num"><span id="scoreVal">0</span> / 8</div>
+                <div class="score-bar"><div class="score-bar-fill" id="scoreFill"></div></div>
+                <p class="score-msg" id="scoreMsg">Hãy tick các tiêu chí bên cạnh để xem đánh giá nhanh cho website của bạn.</p>
+                <button class="btn" type="button" id="auditCta">Nhận đánh giá miễn phí</button>
+              </div>
+              <div class="crit-list" id="critList">
+                <label class="crit-item"><input type="checkbox" /><div><strong>Tải nhanh trên điện thoại</strong><span>Mở trang không phải chờ, không giật khi cuộn.</span></div></label>
+                <label class="crit-item"><input type="checkbox" /><div><strong>Hiển thị chuẩn mọi màn hình</strong><span>Chữ dễ đọc, nút đủ lớn để chạm, không tràn ngang.</span></div></label>
+                <label class="crit-item"><input type="checkbox" /><div><strong>Có ổ khóa an toàn (HTTPS)</strong><span>Trình duyệt không cảnh báo “không an toàn”.</span></div></label>
+                <label class="crit-item"><input type="checkbox" /><div><strong>Dễ tìm thấy trên Google &amp; Maps</strong><span>Thông tin tên quán, địa chỉ, dịch vụ rõ ràng.</span></div></label>
+                <label class="crit-item"><input type="checkbox" /><div><strong>Nút gọi, Zalo, form dễ thấy</strong><span>Khách liên hệ được ngay khi có nhu cầu.</span></div></label>
+                <label class="crit-item"><input type="checkbox" /><div><strong>Tự cập nhật nội dung dễ dàng</strong><span>Đổi giá, ảnh, giờ mở cửa không cần chờ thợ kỹ thuật.</span></div></label>
+                <label class="crit-item"><input type="checkbox" /><div><strong>Được sao lưu &amp; có người hỗ trợ</strong><span>Có bản sao lưu định kỳ và hỗ trợ nhanh khi có lỗi.</span></div></label>
+                <label class="crit-item"><input type="checkbox" /><div><strong>Đúng nhận diện thương hiệu</strong><span>Màu sắc, logo, hình ảnh đồng bộ tạo niềm tin ngay.</span></div></label>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="addon-grid stagger reveal">
-          <div class="addon-card"><strong>Hosting &amp; Tên miền</strong><span>Hạ tầng nhanh, SSL bảo mật trọn gói.</span></div>
-          <div class="addon-card"><strong>Email doanh nghiệp</strong><span>Email theo tên miền riêng tăng uy tín.</span></div>
-          <div class="addon-card"><strong>Google Maps &amp; SEO</strong><span>Tối ưu khách tìm quán tự nhiên.</span></div>
-          <div class="addon-card"><strong>Quản trị &amp; Bảo trì</strong><span>Cập nhật nội dung, sao lưu, sửa lỗi.</span></div>
-          <div class="addon-card"><strong>Thiết kế banner</strong><span>Ảnh &amp; banner đồng bộ thương hiệu.</span></div>
-        </div>
+        </details>
       </div>
     </section>
 
-    <!-- 8-CRITERIA INTERACTIVE CHECKLIST -->
-    <section class="section" id="audit" style="padding-top: 24px;">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div>
-            <p class="kicker">Tự kiểm tra nhanh</p>
-            <h2 class="section-title">8 tiêu chí của một website chuẩn</h2>
-            <p class="section-note">Đánh dấu những điểm website hiện tại của bạn đã đạt được — mỗi mục còn thiếu là một điểm dễ mất khách trước khi họ liên hệ.</p>
-          </div>
-        </div>
-        <div class="check-grid reveal">
-          <div class="score-card">
-            <div class="score-kicker">Website của bạn đạt</div>
-            <div class="score-num"><span id="scoreVal">0</span> / 8</div>
-            <div class="score-bar"><div class="score-bar-fill" id="scoreFill"></div></div>
-            <p class="score-msg" id="scoreMsg">Hãy tick các tiêu chí bên cạnh để xem đánh giá nhanh cho website của bạn.</p>
-            <button class="btn" type="button" id="auditCta">Nhận đánh giá miễn phí</button>
-          </div>
-          <div class="crit-list" id="critList">
-            <label class="crit-item"><input type="checkbox" /><div><strong>Tải nhanh trên điện thoại</strong><span>Mở trang không phải chờ, không giật lag khi cuộn.</span></div></label>
-            <label class="crit-item"><input type="checkbox" /><div><strong>Hiển thị chuẩn mọi màn hình</strong><span>Chữ dễ đọc, nút đủ lớn để chạm, không phải phóng to.</span></div></label>
-            <label class="crit-item"><input type="checkbox" /><div><strong>Có HTTPS (biểu tượng ổ khóa)</strong><span>Trình duyệt không cảnh báo “không an toàn”.</span></div></label>
-            <label class="crit-item"><input type="checkbox" /><div><strong>Tiêu đề &amp; nội dung chuẩn SEO</strong><span>Dễ xuất hiện trên Google &amp; Google Maps khi khách tìm.</span></div></label>
-            <label class="crit-item"><input type="checkbox" /><div><strong>Nút gọi, Zalo, form dễ thấy</strong><span>Khách liên hệ được ngay khi có nhu cầu.</span></div></label>
-            <label class="crit-item"><input type="checkbox" /><div><strong>Tự cập nhật nội dung dễ dàng</strong><span>Đổi giá, ảnh, giờ mở cửa không cần chờ lập trình viên.</span></div></label>
-            <label class="crit-item"><input type="checkbox" /><div><strong>Được sao lưu &amp; có người hỗ trợ</strong><span>Có bản sao lưu định kỳ và hỗ trợ nhanh khi có lỗi.</span></div></label>
-            <label class="crit-item"><input type="checkbox" /><div><strong>Đúng nhận diện thương hiệu</strong><span>Màu sắc, logo, hình ảnh đồng bộ tạo niềm tin ngay.</span></div></label>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ (12 QUESTIONS, 2-COL GRID) -->
-    <section class="section section-alt" id="faq">
+    <!-- FAQ (8 FOCUSED QUESTIONS) -->
+    <section class="section" id="faq">
       <div class="wrap">
         <div class="section-head reveal">
           <div>
             <p class="kicker">Câu hỏi thường gặp</p>
-            <h2 class="section-title">Giải đáp nhanh dịch vụ thiết kế website</h2>
+            <h2 class="section-title">Giải đáp rõ trước khi bạn quyết định</h2>
           </div>
         </div>
         <div class="faq-list reveal">
           <details class="faq-item" open>
-            <summary>Một dự án thiết kế website gồm những việc gì?</summary>
-            <p>Thường gồm 5 phần: chốt mục tiêu &amp; sơ đồ trang, thiết kế giao diện, lập trình chức năng, nhập nội dung ban đầu và cài hạ tầng (hosting, tên miền, SSL). Sau bàn giao là phần hướng dẫn và hỗ trợ vận hành.</p>
+            <summary>Bản demo miễn phí trong 48 giờ gồm những gì?</summary>
+            <p>Bạn nhận 1 link xem thử giao diện thật ngay trên điện thoại (đúng tên quán &amp; tông màu của bạn). Không cần đặt cọc, không ưng không mất phí.</p>
           </details>
           <details class="faq-item">
-            <summary>Thiết kế website mất bao lâu?</summary>
-            <p>Landing page / menu QR thường xong trong 5–7 ngày. Website doanh nghiệp kèm chatbot AI 24/7 khoảng 7–12 ngày. Bạn luôn được xem bản demo trước khi chốt bước lập trình chi tiết.</p>
+            <summary>Chi phí trọn gói &amp; thời gian hoàn thiện?</summary>
+            <p>Trang đích / Menu QR từ 2.5 triệu (5–7 ngày). Website đầy đủ kèm Trợ lý AI 24/7 từ 5.5 triệu (7–12 ngày). Phần mềm riêng báo giá sát theo tính năng.</p>
           </details>
           <details class="faq-item">
-            <summary>Giá thiết kế website trọn gói từ bao nhiêu?</summary>
-            <p>Tại Vince, gói Landing page / Menu QR từ 2.5 triệu, gói Website + Chatbot AI 24/7 từ 5.5 triệu, còn Web app / App riêng báo giá sát theo tính năng thực tế.</p>
+            <summary>Sau 6 tháng bảo hành có phát sinh phí duy trì không?</summary>
+            <p>Tên miền và hosting gia hạn trực tiếp theo giá gốc nhà cung cấp (không đội giá). Riêng Trợ lý AI chỉ tính theo lượng tin nhắn thực tế — Vince báo rõ chi phí dự kiến trước khi làm.</p>
           </details>
           <details class="faq-item">
-            <summary>Nên chọn website theo mẫu hay thiết kế riêng?</summary>
-            <p>Nếu cần lên nhanh, chi phí gọn thì chọn mẫu sẵn tùy biến màu &amp; logo. Nếu muốn khác biệt thương hiệu hoặc có quy trình đặt lịch/báo cáo riêng thì nên thiết kế riêng.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Website hiển thị trên điện thoại ra sao?</summary>
-            <p>Vince luôn ưu tiên chuẩn mobile trước: chữ dễ đọc, nút bấm vừa tay, không bị tràn ngang và tải nhanh trên cả mạng 4G.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Website nhận đơn và thanh toán online được không?</summary>
-            <p>Có. Có thể tích hợp giỏ hàng, form đặt lịch, quét mã VietQR/chuyển khoản và tự động gửi thông báo đơn mới về Zalo hoặc Google Sheet.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Tôi có được sở hữu 100% mã nguồn không?</summary>
-            <p>Có. Sau khi hoàn tất bàn giao, bạn nhận toàn bộ mã nguồn, quyền quản trị tên miền/hosting và không bị khóa vào nền tảng trung gian nào.</p>
-          </details>
-          <details class="faq-item">
-            <summary>Tôi có tự sửa giá, bài viết hoặc ảnh được không?</summary>
-            <p>Hoàn toàn được. Với chatbot AI, bạn chỉ cần sửa bảng giá trên Google Sheet là bot tự cập nhật câu trả lời mới ngay lập tức.</p>
+            <summary>Tôi có sở hữu 100% website &amp; tự sửa giá được không?</summary>
+            <p>Có. Bàn giao trọn quyền tên miền, hosting và mã nguồn. Với Trợ lý AI, bạn chỉ cần sửa bảng giá trên Google Sheet là bot tự cập nhật ngay.</p>
           </details>
           <details class="faq-item">
             <summary>Làm website song ngữ Việt – Anh được không?</summary>
-            <p>Có. Rất phù hợp cho Spa, Café, Nhà hàng &amp; Khách sạn đón khách quốc tế — cả website lẫn chatbot đều hỗ trợ tiếng Việt &amp; Anh.</p>
+            <p>Có. Rất hợp cho Spa, Café, Nhà hàng &amp; Khách sạn đón khách quốc tế — cả giao diện web lẫn Trợ lý AI đều hỗ trợ song ngữ.</p>
           </details>
           <details class="faq-item">
-            <summary>Cần chuẩn bị gì trước khi làm website?</summary>
-            <p>Bạn chỉ cần gửi logo (nếu có), bảng giá/menu, vài tấm ảnh thật của quán và số Zalo liên hệ. Phần cấu trúc và câu chữ Vince sẽ hỗ trợ hoàn thiện.</p>
+            <summary>Có nhận đặt lịch, đơn hàng &amp; báo về Zalo không?</summary>
+            <p>Có. Khách điền SĐT hoặc quét mã thanh toán là thông tin gửi thẳng về Zalo hoặc Google Sheet để nhân viên gọi chốt ngay.</p>
           </details>
           <details class="faq-item">
-            <summary>Nhận website rồi, ai hỗ trợ khi có lỗi?</summary>
-            <p>Vince bảo hành kỹ thuật 6 tháng cho gói Website + Chatbot AI và hỗ trợ trực tiếp 1-1 qua Zalo trên toàn quốc.</p>
+            <summary>Cần chuẩn bị gì trước khi bắt đầu?</summary>
+            <p>Chỉ cần gửi logo (nếu có), bảng giá/menu, vài tấm ảnh thật của quán và số Zalo liên hệ. Phần bố cục và câu chữ Vince hỗ trợ trọn gói.</p>
           </details>
           <details class="faq-item">
-            <summary>Website giới thiệu, bán hàng và landing page khác gì nhau?</summary>
-            <p>Website giới thiệu xây uy tín thương hiệu đa trang; Website bán hàng tập trung danh mục &amp; giỏ hàng; Landing page là 1 trang đích tối ưu cho chạy quảng cáo hoặc khuyến mãi.</p>
+            <summary>Hỗ trợ ở tỉnh xa như thế nào?</summary>
+            <p>Vince phục vụ toàn quốc qua Zalo và gọi video 1-1: gửi link duyệt trực tiếp trên điện thoại, bảo hành kỹ thuật 6 tháng cho gói Website + Trợ lý AI.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- REAL INTERACTIVE CHATBOT (WITH TEXT INPUT) -->
-    <section class="section" id="demo">
+    <!-- SHARED INTERACTIVE ASSISTANT -->
+    <section class="section section-alt" id="demo">
       <div class="wrap">
         <div class="demo-grid">
           <div class="reveal">
             <p class="kicker">Trợ lý Vince</p>
             <h2 class="section-title" style="margin-bottom: 14px;">Hỏi nhanh về dịch vụ &amp; chi phí</h2>
             <p class="section-note" style="margin-bottom: 20px;">
-              Bạn có thể <strong>gõ trực tiếp câu hỏi</strong> bên cạnh để tìm hiểu dịch vụ của Vince — đây cũng chính là trải nghiệm chatbot mà khách của bạn sẽ dùng 24/7.
+              Gõ câu hỏi tự nhiên (<strong>có dấu hay không dấu đều hiểu</strong>) — lịch sử đồng bộ với khung chat góc phải màn hình.
             </p>
-            <a class="btn btn-primary btn-sm" href="#contact">Đặt làm chatbot riêng</a>
+            <a class="btn btn-zalo btn-sm" href="https://zalo.me/0337244067" target="_blank" rel="noreferrer">Nhắn Zalo trực tiếp ↗</a>
           </div>
           <div class="chat-shell reveal" aria-live="polite">
             <div class="chat-head">
-              <strong>Vince Assistant</strong>
-              <span class="chat-live">● Trực tuyến 24/7</span>
+              <strong>Trợ lý Vince</strong>
+              <div class="chat-head-actions">
+                <span class="chat-live">● Trực tuyến 24/7</span>
+                <button class="chat-clear-btn" type="button" data-clear-chat>Xóa chat</button>
+              </div>
             </div>
-            <div class="chat-body" id="chatMessages">
-              <div class="msg msg-bot">Chào bạn! Mình là trợ lý của <strong>Vince</strong>. Bạn muốn hỏi về bảng giá, thời gian làm, chatbot AI hay cách xem demo miễn phí?</div>
-            </div>
+            <div class="chat-body" id="chatMessages"></div>
             <div class="chat-prompts">
               <button class="chip" type="button" data-ask="Bảng giá làm web & chatbot?">Bảng giá?</button>
-              <button class="chip" type="button" data-ask="Làm trong bao lâu xong?">Bao lâu xong?</button>
-              <button class="chip" type="button" data-ask="Có hỗ trợ toàn quốc không?">Toàn quốc?</button>
+              <button class="chip" type="button" data-ask="Làm trong bao lâu xong?">Bao lâu?</button>
+              <button class="chip" type="button" data-ask="Có làm menu QR không?">Menu QR?</button>
+              <button class="chip" type="button" data-ask="Liên hệ Zalo thế nào?">Zalo?</button>
             </div>
             <form class="chat-input-row" id="chatForm">
-              <input id="chatInput" type="text" placeholder="Nhập câu hỏi của bạn (VD: có làm menu QR không?)..." autocomplete="off" />
+              <input id="chatInput" type="text" placeholder="Nhập câu hỏi (VD: gia menu qr)..." autocomplete="off" />
               <button class="btn btn-primary btn-sm" type="submit">Gửi</button>
             </form>
           </div>
@@ -1674,22 +1703,22 @@
     </section>
 
     <!-- PRICING -->
-    <section class="section section-alt" id="pricing">
+    <section class="section" id="pricing">
       <div class="wrap">
         <div class="section-head reveal">
           <div>
             <p class="kicker">Bảng giá tham khảo</p>
             <h2 class="section-title">Minh bạch chi phí ngay từ đầu</h2>
-            <p class="section-note">Giá tham khảo cho doanh nghiệp vừa và nhỏ trên toàn quốc — linh hoạt theo phạm vi thực tế.</p>
+            <p class="section-note">Giá tham khảo cho doanh nghiệp trên toàn quốc — không phí ẩn, xem demo miễn phí trước khi chốt.</p>
           </div>
         </div>
         <div class="price-grid stagger">
           <article class="price-card reveal">
-            <div class="price-name">Landing Page / Menu QR</div>
+            <div class="price-name">Trang đích / Menu QR</div>
             <div class="price-amt">Từ 2.5 triệu</div>
             <p class="price-sub">Bàn giao 5 – 7 ngày</p>
             <ul class="price-list">
-              <li>1 trang đích chuyển đổi hoặc menu QR</li>
+              <li>1 trang đích quảng cáo hoặc menu QR</li>
               <li>Song ngữ Việt – Anh, chuẩn điện thoại</li>
               <li>Nút gọi nhanh, Zalo, Google Maps</li>
             </ul>
@@ -1702,29 +1731,29 @@
             <p class="price-sub">Bàn giao 7 – 12 ngày</p>
             <ul class="price-list">
               <li>Website doanh nghiệp đa trang tinh tế</li>
-              <li>Chatbot AI trả lời giá &amp; lịch trống VI/EN</li>
+              <li>Trợ lý AI trả lời giá &amp; lịch trống VI/EN</li>
               <li>Tự lưu SĐT đặt lịch về Google Sheet / Zalo</li>
               <li>Sở hữu 100% mã nguồn &amp; bảo hành 6 tháng</li>
             </ul>
             <a class="btn btn-primary" href="#contact" data-pick-service="Chatbot AI 24/7">Đặt demo miễn phí</a>
           </article>
           <article class="price-card reveal">
-            <div class="price-name">Web App / App riêng</div>
+            <div class="price-name">Phần mềm đặt lịch &amp; quản lý riêng</div>
             <div class="price-amt">Báo giá riêng</div>
             <p class="price-sub">Theo phạm vi tính năng</p>
             <ul class="price-list">
-              <li>Phân quyền quản trị, duyệt lịch &amp; báo cáo</li>
+              <li>Phân quyền nhân viên, duyệt lịch &amp; báo cáo</li>
               <li>Tích hợp thanh toán QR hoặc AI riêng</li>
               <li>Bảo trì &amp; nâng cấp dài hạn</li>
             </ul>
-            <a class="btn btn-ghost" href="#contact" data-pick-service="Phần mềm đặt lịch / Quản lý riêng">Trao đổi yêu cầu</a>
+            <a class="btn btn-ghost" href="#contact" data-pick-service="Phần mềm đặt lịch & quản lý riêng">Trao đổi yêu cầu</a>
           </article>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="section" id="contact">
+    <section class="section section-alt" id="contact">
       <div class="wrap">
         <div class="section-head reveal">
           <div>
@@ -1753,25 +1782,28 @@
             <p class="copy-msg" id="copyFeedback" role="status"></p>
           </div>
 
-          <form class="form-stack reveal" id="inquiryForm">
+          <form class="form-stack reveal" id="inquiryForm" novalidate>
+            <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;" aria-hidden="true" />
             <div class="field">
               <label for="bizName">Tên doanh nghiệp / quán *</label>
-              <input id="bizName" type="text" placeholder="Ví dụ: DAHAN Spa" required />
+              <input id="bizName" type="text" placeholder="Ví dụ: Mộc An Spa" required />
+              <span class="field-hint" id="bizNameHint"></span>
             </div>
             <div class="field">
               <label for="bizPhone">Số điện thoại / Zalo *</label>
-              <input id="bizPhone" type="tel" inputmode="tel" placeholder="Ví dụ: 0912 345 678" required />
+              <input id="bizPhone" type="tel" inputmode="tel" placeholder="Ví dụ: 0912345678" required />
+              <span class="field-hint" id="bizPhoneHint"></span>
             </div>
             <div class="field">
               <label for="bizService">Dịch vụ quan tâm</label>
               <select id="bizService" name="dich_vu">
                 <option>Thiết kế website doanh nghiệp</option>
-                <option>Thiết kế trang đích quảng cáo</option>
+                <option>Trang đích quảng cáo</option>
                 <option>Website bán hàng</option>
                 <option>Menu số QR</option>
+                <option>Phần mềm đặt lịch &amp; quản lý riêng</option>
                 <option>Chatbot AI 24/7</option>
                 <option>Tự động hóa lịch hẹn &amp; báo cáo</option>
-                <option>Phần mềm đặt lịch / Quản lý riêng</option>
                 <option>App di động Android / QR</option>
               </select>
             </div>
@@ -1821,7 +1853,7 @@
           <h4>Liên hệ</h4>
           <ul>
             <li><a href="mailto:ungdothevinh4704@gmail.com">ungdothevinh4704@gmail.com</a></li>
-            <li><a href="tel:+84337244067">0337 244 067 (Zalo)</a></li>
+            <li><a href="https://zalo.me/0337244067" target="_blank" rel="noreferrer">Zalo: 0337 244 067 ↗</a></li>
             <li><span>Phục vụ toàn quốc</span></li>
             <li><a href="#contact">Gửi yêu cầu tư vấn</a></li>
           </ul>
@@ -1834,25 +1866,27 @@
     </div>
   </footer>
 
-  <!-- FLOATING QUICK CHAT BUTTON + POPUP WIDGET (NO PAGE SCROLL) -->
+  <!-- FLOATING QUICK CHAT BUTTON + SYNCED POPUP WIDGET -->
   <div class="chat-popup" id="chatPopup" role="dialog" aria-label="Trợ lý Vince" aria-hidden="true">
     <div class="chat-head">
       <div>
-        <strong>Vince Assistant</strong>
+        <strong>Trợ lý Vince</strong>
         <span class="chat-live" style="display:block;font-size:0.64rem;">● Trực tuyến 24/7</span>
       </div>
-      <button class="chat-popup-close" id="chatPopupClose" type="button" aria-label="Đóng khung chat">✕</button>
+      <div class="chat-head-actions">
+        <button class="chat-clear-btn" type="button" data-clear-chat>Xóa</button>
+        <button class="chat-popup-close" id="chatPopupClose" type="button" aria-label="Đóng khung chat">✕</button>
+      </div>
     </div>
-    <div class="chat-body" id="popupMessages">
-      <div class="msg msg-bot">Chào bạn! Mình là trợ lý của <strong>Vince</strong>. Bạn cần hỏi giá, dịch vụ tách lẻ, menu QR hay chatbot AI ạ?</div>
-    </div>
+    <div class="chat-body" id="popupMessages"></div>
     <div class="chat-prompts">
       <button class="chip popup-chip" type="button" data-ask="Bảng giá làm web & chatbot?">Bảng giá?</button>
+      <button class="chip popup-chip" type="button" data-ask="Làm trong bao lâu xong?">Bao lâu?</button>
       <button class="chip popup-chip" type="button" data-ask="Có làm menu QR không?">Menu QR?</button>
       <button class="chip popup-chip" type="button" data-ask="Liên hệ Zalo thế nào?">Zalo?</button>
     </div>
     <form class="chat-input-row" id="popupChatForm">
-      <input id="popupChatInput" type="text" placeholder="Nhập câu hỏi..." autocomplete="off" />
+      <input id="popupChatInput" type="text" placeholder="Nhập câu hỏi (không dấu cũng được)..." autocomplete="off" />
       <button class="btn btn-primary btn-sm" type="submit">Gửi</button>
     </form>
   </div>
@@ -1946,15 +1980,53 @@
       });
     });
 
-    // 6-step process
+    // 6-step process (dynamic progress rail)
     const procTabs = document.querySelectorAll(".proc-tab");
     const procCards = document.querySelectorAll(".proc-card");
+    const procProgress = document.querySelector(".proc-rail-progress");
     function setActiveStep(idx) {
       procTabs.forEach((t, i) => t.classList.toggle("active", i === idx));
       procCards.forEach((c, i) => c.classList.toggle("active", i === idx));
+      if (procProgress) procProgress.style.transform = `scaleX(${Math.max(0, Math.min(1, idx / 5))})`;
     }
     procTabs.forEach(t => t.addEventListener("click", () => setActiveStep(Number(t.dataset.step))));
     procCards.forEach(c => c.addEventListener("click", () => setActiveStep(Number(c.dataset.step))));
+    setActiveStep(0);
+
+    // Interactive Menu QR VI/EN Demo inside #work slide 02
+    const qrData = {
+      vi: {
+        title: "Cà Phê An · Bàn 04",
+        note: "Bố cục minh họa · Không cần tải app",
+        btn: "Gọi món",
+        items: [["Cà phê muối đặc biệt", "45.000đ"], ["Trà đào cam sả", "52.000đ"], ["Bánh croissant bơ Pháp", "48.000đ"]]
+      },
+      en: {
+        title: "An Coffee · Table 04",
+        note: "Illustrative layout · No app install",
+        btn: "Order now",
+        items: [["Signature Salted Coffee", "45,000₫"], ["Peach Lemongrass Tea", "52,000₫"], ["French Butter Croissant", "48,000₫"]]
+      }
+    };
+    document.querySelectorAll("[data-qr-lang]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const lang = btn.dataset.qrLang;
+        const d = qrData[lang];
+        if (!d) return;
+        document.querySelectorAll("[data-qr-lang]").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("qrTitle").textContent = d.title;
+        document.getElementById("qrNote").textContent = d.note;
+        document.getElementById("qrBtn").textContent = d.btn;
+        const list = document.getElementById("qrItems");
+        list.innerHTML = "";
+        d.items.forEach(([name, price]) => {
+          const row = document.createElement("div"); row.className = "mock-row";
+          const st = document.createElement("strong"); st.textContent = name;
+          const sp = document.createElement("span"); sp.textContent = price;
+          row.append(st, sp); list.appendChild(row);
+        });
+      });
+    });
 
     // Horizontal Book-Flip Templates + Filter
     const bookTrack = document.getElementById("bookTrack");
@@ -2034,75 +2106,115 @@
     });
     renderDots(); updateBookUI();
 
-    // Real Interactive Chatbot (handles accented & unaccented Vietnamese + EN)
+    // Unified Interactive Assistant (shared state, compound matching, tappable Zalo CTA)
     const chatBody = document.getElementById("chatMessages");
     const chatInput = document.getElementById("chatInput");
+    const popupBody = document.getElementById("popupMessages");
+    const popupInput = document.getElementById("popupChatInput");
+    const WELCOME_MSG = { role: "bot", text: "Chào bạn! Mình là Trợ lý của Vince. Bạn cứ hỏi tự nhiên (có dấu hay không dấu đều hiểu): bảng giá, menu QR, spa, thời gian làm hay demo 48h nhé!", showZalo: false };
+    let chatHistory = [WELCOME_MSG];
+
     function normalizeVi(str) {
-      return (str || "")
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/đ/g, "d")
-        .trim();
+      return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").trim();
     }
     function answerQuery(q) {
       const s = normalizeVi(q);
+      const parts = [];
+      let showZalo = true;
       if (/\b(gia|chi phi|bao nhieu|tien|bao gia|price|cost)\b/.test(s))
-        return "Chi phí tham khảo tại Vince (dễ hiểu, không phí ẩn):\n\n• 1 trang giới thiệu / quảng cáo hoặc Menu quét QR tại bàn: từ 2.5 triệu (5–7 ngày)\n• Web nhiều trang đầy đủ + Trợ lý tự trả lời khách 24/7: từ 5.5 triệu (7–12 ngày)\n• Hệ thống đặt lịch riêng hoặc App điện thoại: báo giá sau khi nghe nhu cầu\n\nNhắn Zalo https://zalo.me/0337244067 để nhận báo giá đúng cho quán của bạn nhé!";
+        parts.push("• Chi phí: Trang đích / Menu QR từ 2.5 triệu (5–7 ngày); Website + Trợ lý AI 24/7 từ 5.5 triệu (7–12 ngày).");
       if (/bao lau|thoi gian|may ngay|nhanh|time|long/.test(s))
-        return "Tùy bạn chọn loại nào:\n• 1 trang giới thiệu / Menu QR: khoảng 5–7 ngày\n• Web đầy đủ + Trợ lý tự trả lời khách: khoảng 7–12 ngày\n\nBạn luôn được xem bản dùng thử miễn phí trong 48 giờ trước khi chốt làm tiếp!";
+        parts.push("• Thời gian: 5–7 ngày (Menu QR / 1 trang) hoặc 7–12 ngày (Website đầy đủ). Luôn có demo miễn phí trong 48 giờ!");
       if (/menu|qr|cafe|ca phe|nha hang|restaurant/.test(s))
-        return "Có ạ! Khách chỉ cần đưa điện thoại quét mã QR tại bàn là xem ngay menu có ảnh đẹp (hỗ trợ cả tiếng Việt & tiếng Anh), không cần tải app.\n\nGiá tham khảo: từ 2.5 triệu — bạn có thể tự đổi giá món bất cứ lúc nào.";
+        parts.push("• Menu QR: Khách quét tại bàn là xem ngay (Việt / Anh), không cần tải app, bạn tự đổi giá bất cứ lúc nào.");
       if (/spa|khach san|hotel|dat lich|book/.test(s))
-        return "Rất phù hợp ạ! Vince làm trang xem bảng giá + bản đồ chỉ đường + trợ lý tự trả lời khách 24/7 (Việt & Anh). Khách để lại SĐT là lễ tân nhận ngay qua Zalo / Google Sheet.";
+        parts.push("• Spa / Khách sạn: Web bảng giá + đặt lịch + Trợ lý AI báo lịch trống 24/7, lưu SĐT về Zalo / Google Sheet.");
       if (/chatbot|ai|bot|tu dong/.test(s))
-        return "Hiểu đơn giản: đây là 'nhân viên trực tin nhắn 24/7' cho quán bạn.\n• Tự trả lời giá, giờ mở cửa, địa chỉ\n• Biết nói cả tiếng Việt & tiếng Anh\n• Lưu SĐT khách đặt lịch để sáng hôm sau bạn gọi chốt\n\nBạn chỉ cần sửa bảng giá trên Google Sheet là nó tự cập nhật ngay!";
+        parts.push("• Trợ lý AI 24/7: Trực tin nhắn thay nhân viên ca tối, sửa bảng giá trên Google Sheet là bot tự cập nhật ngay.");
+      if (/duy tri|thang 7|phi an|sau 6 thang|hosting|ten mien/.test(s))
+        parts.push("• Phí sau 6 tháng: Tên miền & hosting gia hạn giá gốc nhà cung cấp; AI tính theo mức dùng thực tế — báo rõ trước khi làm.");
       if (/toan quoc|o dau|ha noi|hoi an|can tho|online|da nang|sai gon|tphcm/.test(s))
-        return "Vince nhận làm cho khách hàng trên toàn quốc qua Zalo hoặc gọi video.\nMình gửi link xem thử để bạn bấm ngay trên điện thoại, ưng ý mới làm tiếp và hỗ trợ từ xa lâu dài.";
+        parts.push("• Phạm vi: Phục vụ toàn quốc qua Zalo & gọi video 1-1, hỗ trợ từ xa lâu dài.");
       if (/ma nguon|source|so huu|bao hanh|sua/.test(s))
-        return "Làm xong bạn giữ toàn bộ quyền sử dụng (không bị khóa hay phụ thuộc ai).\n• Được hướng dẫn cách tự đổi giá, ảnh, giờ mở cửa\n• Hỗ trợ sửa lỗi miễn phí 6 tháng với gói web kèm trợ lý tự động.";
+        parts.push("• Sở hữu: Bàn giao 100% mã nguồn & quyền quản trị. Bảo hành kỹ thuật 6 tháng cho gói Website + Trợ lý AI.");
       if (/lien he|zalo|sdt|so dien thoai|email|demo|contact/.test(s))
-        return "Bạn nhắn trực tiếp Zalo / gọi: 0337 244 067\nMở nhanh: https://zalo.me/0337244067\nEmail: ungdothevinh4704@gmail.com\n\nChỉ cần gửi tên quán + nhu cầu, Vince gửi bản xem thử miễn phí trong 48 giờ!";
-      if (/\b(hello|hi|chao|xin chao)\b/.test(s))
-        return "Chào bạn! Mình là trợ lý của Vince. Bạn đang muốn làm:\n• Trang giới thiệu quán / công ty\n• Menu quét QR tại bàn\n• Trợ lý tự trả lời khách 24/7\n\nCứ gõ câu hỏi tự nhiên (có dấu hay không dấu đều được) nhé!";
-      return "Cảm ơn bạn đã hỏi! Để Vince tư vấn đúng nhất cho \"" + q.slice(0, 60) + "\", bạn nhắn Zalo https://zalo.me/0337244067 hoặc để lại SĐT ở mục Liên hệ — mình phản hồi trong ngày nhé!";
+        parts.push("• Liên hệ: Zalo / gọi 0337 244 067 hoặc email ungdothevinh4704@gmail.com để nhận demo miễn phí trong 48 giờ!");
+      if (!parts.length && /\b(hello|hi|chao|xin chao)\b/.test(s)) {
+        showZalo = false;
+        parts.push("Chào bạn! Bạn đang quan tâm đến website quán/công ty, Menu QR hay Trợ lý AI 24/7? Cứ gõ câu hỏi tự nhiên nhé!");
+      }
+      if (!parts.length)
+        parts.push("Cảm ơn bạn đã hỏi! Để Vince tư vấn đúng nhất cho \"" + q.slice(0, 60) + "\", bạn bấm nút Zalo bên dưới hoặc để lại SĐT ở mục Liên hệ nhé!");
+      return { text: parts.join("\n\n"), showZalo };
     }
-    function appendReplyWithTyping(targetBody, text) {
-      const u = document.createElement("div"); u.className = "msg msg-user"; u.textContent = text; targetBody.appendChild(u);
-      const t = document.createElement("div"); t.className = "msg msg-bot msg-typing"; t.innerHTML = "<span></span><span></span><span></span>";
-      targetBody.appendChild(t);
-      targetBody.scrollTop = targetBody.scrollHeight;
-      setTimeout(() => {
-        t.classList.remove("msg-typing");
-        t.textContent = answerQuery(text);
-        targetBody.scrollTop = targetBody.scrollHeight;
-      }, 280);
+    function renderMsgEl(msg) {
+      const d = document.createElement("div");
+      d.className = "msg " + (msg.role === "user" ? "msg-user" : "msg-bot");
+      if (msg.typing) {
+        d.classList.add("msg-typing");
+        d.innerHTML = "<span></span><span></span><span></span>";
+        return d;
+      }
+      d.textContent = msg.text;
+      if (msg.showZalo) {
+        const br = document.createElement("br");
+        const a = document.createElement("a");
+        a.className = "chat-zalo-btn";
+        a.href = "https://zalo.me/0337244067";
+        a.target = "_blank";
+        a.rel = "noreferrer";
+        a.textContent = "Mở Zalo 0337 244 067 ↗";
+        d.append(br, a);
+      }
+      return d;
     }
-    function sendChat(text) {
-      const clean = text.trim();
+    function syncAllChats() {
+      [chatBody, popupBody].forEach(body => {
+        if (!body) return;
+        body.innerHTML = "";
+        chatHistory.forEach(m => body.appendChild(renderMsgEl(m)));
+        body.scrollTop = body.scrollHeight;
+      });
+    }
+    function sendUnifiedChat(raw) {
+      const clean = (raw || "").trim();
       if (!clean) return;
-      chatInput.value = "";
-      appendReplyWithTyping(chatBody, clean);
+      if (chatInput) chatInput.value = "";
+      if (popupInput) popupInput.value = "";
+      chatHistory.push({ role: "user", text: clean });
+      const typingItem = { role: "bot", typing: true };
+      chatHistory.push(typingItem);
+      syncAllChats();
+      setTimeout(() => {
+        const res = answerQuery(clean);
+        const idx = chatHistory.indexOf(typingItem);
+        if (idx !== -1) chatHistory[idx] = { role: "bot", text: res.text, showZalo: res.showZalo };
+        syncAllChats();
+      }, 260);
     }
-    document.getElementById("chatForm").addEventListener("submit", e => { e.preventDefault(); sendChat(chatInput.value); });
-    document.querySelectorAll("#demo .chip").forEach(btn => btn.addEventListener("click", () => sendChat(btn.dataset.ask)));
+    document.getElementById("chatForm")?.addEventListener("submit", e => { e.preventDefault(); sendUnifiedChat(chatInput.value); });
+    document.getElementById("popupChatForm")?.addEventListener("submit", e => { e.preventDefault(); sendUnifiedChat(popupInput.value); });
+    document.querySelectorAll(".chip").forEach(btn => btn.addEventListener("click", () => sendUnifiedChat(btn.dataset.ask)));
+    document.querySelectorAll("[data-clear-chat]").forEach(btn => btn.addEventListener("click", () => {
+      chatHistory = [WELCOME_MSG];
+      syncAllChats();
+    }));
+    syncAllChats();
 
     // Copy
     const copyMsg = document.getElementById("copyFeedback");
     document.querySelectorAll("[data-copy]").forEach(btn => {
       btn.addEventListener("click", async () => {
         try { await navigator.clipboard.writeText(btn.dataset.copy); copyMsg.textContent = "Đã sao chép: " + btn.dataset.copy; }
-        catch { copyMsg.textContent = "Số / Email: " + btn.dataset.copy; }
-        setTimeout(() => { copyMsg.textContent = ""; }, 2600);
+        catch { copyMsg.textContent = "Sao chép thủ công: " + btn.dataset.copy; }
+        setTimeout(() => { copyMsg.textContent = ""; }, 2800);
       });
     });
 
-    // Floating Chat Popup Widget (opens right above bubble, no scroll!)
+    // Floating Chat Popup Widget (Esc + click outside to close)
     const fabChat = document.getElementById("fabChat");
     const chatPopup = document.getElementById("chatPopup");
     const chatPopupClose = document.getElementById("chatPopupClose");
-    const popupBody = document.getElementById("popupMessages");
-    const popupInput = document.getElementById("popupChatInput");
     function toggleChatPopup(open) {
       const next = typeof open === "boolean" ? open : !chatPopup.classList.contains("open");
       chatPopup.classList.toggle("open", next);
@@ -2110,41 +2222,66 @@
       fabChat.setAttribute("aria-expanded", String(next));
       if (next) setTimeout(() => popupInput?.focus(), 180);
     }
-    fabChat?.addEventListener("click", () => toggleChatPopup());
+    fabChat?.addEventListener("click", e => { e.stopPropagation(); toggleChatPopup(); });
     chatPopupClose?.addEventListener("click", () => toggleChatPopup(false));
-    function sendPopupChat(text) {
-      const clean = text.trim();
-      if (!clean) return;
-      popupInput.value = "";
-      appendReplyWithTyping(popupBody, clean);
-    }
-    document.getElementById("popupChatForm")?.addEventListener("submit", e => { e.preventDefault(); sendPopupChat(popupInput.value); });
-    document.querySelectorAll(".popup-chip").forEach(btn => btn.addEventListener("click", () => sendPopupChat(btn.dataset.ask)));
+    document.addEventListener("click", e => {
+      if (chatPopup?.classList.contains("open") && !chatPopup.contains(e.target) && !fabChat.contains(e.target)) {
+        toggleChatPopup(false);
+      }
+    });
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && chatPopup?.classList.contains("open")) toggleChatPopup(false);
     });
 
-    // Contact Form -> Direct Email via FormSubmit (required phone/Zalo)
+    // Contact Form -> Validated Vietnamese Phone + Honeypot + Timeout
     const formStatus = document.getElementById("formStatus");
     const inquirySubmit = document.getElementById("inquirySubmit");
+    const bizNameEl = document.getElementById("bizName");
+    const bizPhoneEl = document.getElementById("bizPhone");
+    const bizNameHint = document.getElementById("bizNameHint");
+    const bizPhoneHint = document.getElementById("bizPhoneHint");
+    function isValidVnPhone(val) {
+      const digits = (val || "").replace(/[\s.-]/g, "");
+      return /^(0|\+84)[35789]\d{8}$/.test(digits);
+    }
+    function setFieldError(el, hintEl, msg) {
+      if (!el || !hintEl) return;
+      el.classList.toggle("field-err", Boolean(msg));
+      el.setAttribute("aria-invalid", msg ? "true" : "false");
+      hintEl.textContent = msg || "";
+    }
+    bizNameEl?.addEventListener("input", () => setFieldError(bizNameEl, bizNameHint, ""));
+    bizPhoneEl?.addEventListener("input", () => setFieldError(bizPhoneEl, bizPhoneHint, ""));
+
     document.getElementById("inquiryForm").addEventListener("submit", async e => {
       e.preventDefault();
-      const n = document.getElementById("bizName").value.trim();
-      const p = document.getElementById("bizPhone").value.trim();
+      const honey = e.target.querySelector("input[name='_honey']")?.value || "";
+      if (honey) return;
+      const n = bizNameEl.value.trim();
+      const p = bizPhoneEl.value.trim();
       const s = document.getElementById("bizService").value;
       const g = document.getElementById("bizNote").value.trim();
-      if (!n || !p) {
+      let ok = true;
+      if (!n) { setFieldError(bizNameEl, bizNameHint, "Vui lòng nhập tên doanh nghiệp / quán."); ok = false; }
+      else setFieldError(bizNameEl, bizNameHint, "");
+      if (!isValidVnPhone(p)) { setFieldError(bizPhoneEl, bizPhoneHint, "Nhập đúng số điện thoại Việt Nam (VD: 0912345678)."); ok = false; }
+      else setFieldError(bizPhoneEl, bizPhoneHint, "");
+      if (!ok) {
         formStatus.classList.add("err");
-        formStatus.textContent = "Vui lòng điền tên doanh nghiệp và số điện thoại / Zalo.";
+        formStatus.textContent = "Vui lòng kiểm tra lại ô đánh dấu đỏ bên trên.";
+        (!n ? bizNameEl : bizPhoneEl).focus();
         return;
       }
       inquirySubmit.disabled = true;
       inquirySubmit.textContent = "Đang gửi...";
       formStatus.classList.remove("err");
       formStatus.textContent = "";
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 10000);
       try {
         const res = await fetch("https://formsubmit.co/ajax/e26f3938b6d2242e5753c9a1060a0d4e", {
           method: "POST",
+          signal: ctrl.signal,
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
           body: JSON.stringify({
             _subject: `[Yêu cầu demo Vince] ${n} — ${p}`,
@@ -2166,17 +2303,20 @@
         }
       } catch {
         formStatus.classList.add("err");
-        formStatus.innerHTML = 'Mất kết nối tạm thời — bạn bấm <a href="https://zalo.me/0337244067" target="_blank" rel="noreferrer" style="text-decoration:underline;font-weight:600;">nhắn Zalo 0337 244 067</a> để được hỗ trợ ngay nhé!';
+        formStatus.innerHTML = 'Kết nối chậm hoặc mất mạng — bạn bấm <a href="https://zalo.me/0337244067" target="_blank" rel="noreferrer" style="text-decoration:underline;font-weight:600;">nhắn Zalo 0337 244 067</a> để được hỗ trợ ngay nhé!';
       } finally {
+        clearTimeout(timer);
         inquirySubmit.disabled = false;
         inquirySubmit.textContent = "Gửi yêu cầu nhận demo ↗";
       }
     });
 
-    // Helper: non-destructive prefill into #contact
+    // Helper: non-destructive prefill into #contact with Undo button
     function prefillContact(message, serviceName) {
       const note = document.getElementById("bizNote");
       const sel = document.getElementById("bizService");
+      const prevNote = note ? note.value : "";
+      const prevService = sel ? sel.value : "";
       if (serviceName && sel) {
         const opt = Array.from(sel.options).find(o => o.text.trim() === serviceName.trim());
         if (opt) sel.value = opt.text;
@@ -2187,10 +2327,20 @@
       }
       if (formStatus) {
         formStatus.classList.remove("err");
-        formStatus.textContent = "Đã điền sẵn nhu cầu bên trên — chỉ cần thêm tên quán & số Zalo!";
+        formStatus.textContent = "Đã điền sẵn nhu cầu bên trên — chỉ cần thêm tên quán & SĐT Zalo!";
+        const undo = document.createElement("button");
+        undo.type = "button";
+        undo.className = "undo-link";
+        undo.textContent = "Hoàn tác";
+        undo.addEventListener("click", () => {
+          if (note) note.value = prevNote;
+          if (sel) sel.value = prevService;
+          formStatus.textContent = "Đã hoàn tác ghi chú.";
+        });
+        formStatus.appendChild(undo);
       }
       document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => document.getElementById("bizPhone")?.focus({ preventScroll: true }), 480);
+      setTimeout(() => bizPhoneEl?.focus({ preventScroll: true }), 480);
     }
 
     // Pricing package quick-select
