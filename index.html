@@ -995,7 +995,7 @@
     .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .footer-col a { color: #94a3b8; transition: color 0.15s ease; overflow-wrap: anywhere; }
     .footer-col a:hover { color: #fff; }
-    .footer-bottom { padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.78rem; color: #64748b; }
+    .footer-bottom { padding-top: 22px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.78rem; color: #94a3b8; }
 
     /* Lightbox */
     .lightbox { position: fixed; inset: 0; z-index: 500; background: rgba(11, 13, 17, 0.86); display: none; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(6px); }
@@ -1341,7 +1341,7 @@
                 </ul>
                 <div class="case-actions">
                   <a class="btn btn-primary btn-sm" href="#demo">Hỏi thử trợ lý</a>
-                  <button class="btn btn-ghost btn-sm" type="button" data-pick-service="Chatbot AI 24/7">Nhận tư vấn</button>
+                  <button class="btn btn-ghost btn-sm" type="button" data-pick-service="Trợ lý AI 24/7">Nhận tư vấn</button>
                 </div>
               </div>
             </article>
@@ -1824,6 +1824,7 @@
             </div>
             <button class="btn btn-primary" type="submit" id="inquirySubmit">Gửi yêu cầu nhận demo ↗</button>
             <p class="form-status" id="formStatus" role="status"></p>
+            <p style="font-size:0.74rem;color:var(--ink-muted);margin-top:-6px;">Thông tin chỉ dùng để Vince gửi bản demo &amp; tư vấn, không spam.</p>
           </form>
         </div>
       </div>
@@ -1865,6 +1866,7 @@
           <ul>
             <li><a href="mailto:ungdothevinh4704@gmail.com">ungdothevinh4704@gmail.com</a></li>
             <li><a href="https://zalo.me/0337244067" target="_blank" rel="noreferrer">Zalo: 0337 244 067 ↗</a></li>
+            <li><a href="tel:0337244067">Gọi: 0337 244 067</a></li>
             <li><span>Phục vụ toàn quốc</span></li>
             <li><a href="#contact">Gửi yêu cầu tư vấn</a></li>
           </ul>
@@ -1989,18 +1991,22 @@
         const active = t === tab;
         t.classList.toggle("active", active);
         t.setAttribute("aria-selected", String(active));
+        t.setAttribute("tabindex", active ? "0" : "-1");
       });
       indGroups.forEach(g => g.hidden = g.dataset.indGroup !== cat);
     }
     indTabs.forEach((tab, i) => {
+      tab.setAttribute("tabindex", i === 0 ? "0" : "-1");
       tab.addEventListener("click", () => selectIndTab(tab));
       tab.addEventListener("keydown", e => {
         if (e.key === "ArrowRight") { const next = indTabs[(i + 1) % indTabs.length]; selectIndTab(next); next.focus(); }
         if (e.key === "ArrowLeft") { const prev = indTabs[(i - 1 + indTabs.length) % indTabs.length]; selectIndTab(prev); prev.focus(); }
+        if (e.key === "Home") { e.preventDefault(); selectIndTab(indTabs[0]); indTabs[0].focus(); }
+        if (e.key === "End") { e.preventDefault(); selectIndTab(indTabs[indTabs.length - 1]); indTabs[indTabs.length - 1].focus(); }
       });
     });
 
-    // 6-step process (dynamic progress rail + aria-selected + arrow keys)
+    // 6-step process (dynamic progress rail + aria-selected + roving tabindex)
     const procTabs = Array.from(document.querySelectorAll(".proc-tab"));
     const procCards = document.querySelectorAll(".proc-card");
     const procProgress = document.querySelector(".proc-rail-progress");
@@ -2009,6 +2015,7 @@
         const active = i === idx;
         t.classList.toggle("active", active);
         t.setAttribute("aria-selected", String(active));
+        t.setAttribute("tabindex", active ? "0" : "-1");
       });
       procCards.forEach((c, i) => c.classList.toggle("active", i === idx));
       if (procProgress) procProgress.style.transform = `scaleX(${Math.max(0, Math.min(1, idx / 5))})`;
@@ -2018,6 +2025,8 @@
       t.addEventListener("keydown", e => {
         if (e.key === "ArrowRight") { const n = (i + 1) % procTabs.length; setActiveStep(n); procTabs[n].focus(); }
         if (e.key === "ArrowLeft") { const p = (i - 1 + procTabs.length) % procTabs.length; setActiveStep(p); procTabs[p].focus(); }
+        if (e.key === "Home") { e.preventDefault(); setActiveStep(0); procTabs[0].focus(); }
+        if (e.key === "End") { e.preventDefault(); setActiveStep(procTabs.length - 1); procTabs[procTabs.length - 1].focus(); }
       });
     });
     procCards.forEach(c => c.addEventListener("click", () => setActiveStep(Number(c.dataset.step))));
@@ -2148,7 +2157,7 @@
       if (Array.isArray(savedChat) && savedChat.length) chatHistory = savedChat.filter(m => !m.typing);
     } catch {}
     function persistChat() {
-      try { sessionStorage.setItem("vince-chat", JSON.stringify(chatHistory.filter(m => !m.typing))); } catch {}
+      try { sessionStorage.setItem("vince-chat", JSON.stringify(chatHistory.filter(m => !m.typing && !m.showUndo))); } catch {}
     }
 
     function normalizeVi(str) {
@@ -2301,7 +2310,7 @@
     const bizNameHint = document.getElementById("bizNameHint");
     const bizPhoneHint = document.getElementById("bizPhoneHint");
     function isValidVnPhone(val) {
-      const digits = (val || "").replace(/[\s.-]/g, "");
+      const digits = (val || "").replace(/[\s.()-]/g, "");
       return /^(0|\+?84)([35789]\d{8}|2\d{9})$/.test(digits);
     }
     function setFieldError(el, hintEl, msg) {
@@ -2425,7 +2434,7 @@
         if (checked === 0) scoreMsg.textContent = "Hãy tick các tiêu chí bên cạnh để xem đánh giá nhanh cho website của bạn.";
         else if (checked <= 3) scoreMsg.textContent = `Còn thiếu ${8 - checked} điểm quan trọng — website hiện tại dễ làm khách rời đi sớm.`;
         else if (checked <= 6) scoreMsg.textContent = `Nền tảng khá ổn, nhưng tối ưu thêm ${8 - checked} điểm nữa sẽ tăng tỷ lệ chốt khách rõ rệt.`;
-        else scoreMsg.textContent = "Website của bạn rất chuẩn! Vince có thể nâng cấp thêm Chatbot AI 24/7 để tự động chốt lịch.";
+        else scoreMsg.textContent = "Website của bạn rất chuẩn! Vince có thể nâng cấp thêm Trợ lý AI 24/7 để tự động chốt lịch.";
       }
     }
     critChecks.forEach(c => c.addEventListener("change", updateAudit));
