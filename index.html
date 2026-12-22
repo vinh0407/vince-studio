@@ -21,7 +21,7 @@
       --nav-bg: rgba(250, 250, 250, 0.88);
       --ink: #111318;
       --ink-soft: #434853;
-      --ink-muted: #68707e;
+      --ink-muted: #525967;
       --line: rgba(17, 19, 24, 0.09);
       --line-strong: rgba(17, 19, 24, 0.2);
       --gold: #2452c7;
@@ -687,7 +687,8 @@
     .mock-row strong { font-weight: 600; color: var(--ink); }
     .mock-row span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--gold); font-weight: 600; }
     .mock-foot { display: flex; align-items: center; justify-content: space-between; font-size: 0.68rem; color: var(--ink-muted); padding-top: 6px; border-top: 1px solid var(--line); }
-    .mock-cta { background: var(--gold); color: #fff; padding: 3px 9px; border-radius: 5px; font-size: 0.66rem; font-weight: 600; }
+    .mock-cta { background: var(--gold); color: #fff; padding: 4px 10px; border-radius: 5px; font-size: 0.66rem; font-weight: 600; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; transition: background-color 0.16s ease; }
+    .mock-cta:hover { background: var(--gold-hover); }
     .qr-lang-toggle { display: inline-flex; gap: 4px; }
     .qr-lang-btn { font-family: var(--font-mono); font-size: 0.62rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line-strong); color: var(--ink-soft); }
     .qr-lang-btn.active { background: var(--espresso); border-color: var(--espresso); color: #fff; }
@@ -949,9 +950,16 @@
     .crit-item.checked { border-color: var(--gold); background: var(--gold-soft); }
 
     /* Compact add-on services strip */
+    .price-note {
+      margin-top: 16px; text-align: center; font-size: 0.85rem; color: var(--ink-muted); line-height: 1.5;
+    }
+    .price-note a { color: var(--gold); text-decoration: underline; font-weight: 500; }
+    .price-swipe-hint {
+      display: none; text-align: center; font-family: var(--font-mono); font-size: 0.68rem; color: var(--ink-muted); margin-top: 4px;
+    }
     .addon-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 12px;
     }
     .addon-card {
@@ -1085,13 +1093,14 @@
       .faq-item summary { padding: 12px 0; font-size: 0.84rem; }
       .faq-item p { padding-bottom: 12px; font-size: 0.8rem; }
 
-      /* Pricing: horizontal swipe strip on mobile */
+      /* Pricing: horizontal swipe strip on mobile with clear hint */
       .price-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 14px 2px 10px; scrollbar-width: none; }
       .price-grid::-webkit-scrollbar { display: none; }
       .price-card { flex: 0 0 84%; scroll-snap-align: center; padding: 20px 18px; gap: 10px; }
       .price-name { font-size: 1.18rem; }
       .price-amt { font-size: 1.65rem; }
       .price-list { gap: 6px; font-size: 0.82rem; }
+      .price-swipe-hint { display: block; }
 
       /* Contact & Footer */
       .c-row { padding: 12px 0; flex-wrap: wrap; }
@@ -1206,7 +1215,7 @@
           <div>
             <p class="kicker">Mẫu website &amp; giải pháp</p>
             <h2 class="section-title">Các mẫu tham khảo</h2>
-            <p class="section-note">Lướt ngang hoặc bấm mũi tên để lật từng mẫu. Các mẫu có dữ liệu nội bộ chỉ hiển thị ảnh demo.</p>
+            <p class="section-note">Lướt ngang hoặc bấm mũi tên để lật từng mẫu — gồm 2 bố cục minh họa ngành Spa/Café và 2 website đang chạy thật.</p>
           </div>
           <div class="filter-tabs" role="group" aria-label="Lọc mẫu">
             <button class="filter-tab active" type="button" data-filter="all">Tất cả (5)</button>
@@ -1235,7 +1244,7 @@
                   <div class="mock-row"><strong>Chăm sóc da chuyên sâu</strong><span>490.000đ</span></div>
                   <div class="mock-row"><strong>Gội đầu dưỡng sinh</strong><span>180.000đ</span></div>
                 </div>
-                <div class="mock-foot"><span>Mở cửa 9:00 – 21:00 · VI / EN</span><span class="mock-cta">Đặt lịch Zalo</span></div>
+                <div class="mock-foot"><span>Mở cửa 9:00 – 21:00 · VI / EN</span><a class="mock-cta" href="https://zalo.me/0337244067" target="_blank" rel="noreferrer">Đặt lịch Zalo</a></div>
               </div>
               <div class="case-body">
                 <div class="case-head-row"><span class="case-num">01</span><span class="case-year">Mẫu Spa &amp; Thẩm mỹ</span></div>
@@ -1267,7 +1276,7 @@
                   <div class="mock-row"><strong>Trà đào cam sả</strong><span>52.000đ</span></div>
                   <div class="mock-row"><strong>Bánh croissant bơ Pháp</strong><span>48.000đ</span></div>
                 </div>
-                <div class="mock-foot"><span id="qrNote">Bố cục minh họa · Không cần tải app</span><span class="mock-cta" id="qrBtn">Gọi món</span></div>
+                <div class="mock-foot"><span id="qrNote">Bố cục minh họa · Không cần tải app</span><button class="mock-cta" type="button" id="qrBtn" data-pick-service="Menu số QR">Gọi món</button></div>
               </div>
               <div class="case-body">
                 <div class="case-head-row"><span class="case-num">02</span><span class="case-year">Mẫu Café &amp; Nhà hàng</span></div>
@@ -1409,7 +1418,7 @@
           </article>
           <article class="svc-card reveal" id="svc-chatbot">
             <span class="svc-num">06</span>
-            <h3>Chatbot AI 24/7</h3>
+            <h3>Trợ lý AI 24/7</h3>
             <p>Tư vấn giá, giờ trống, địa chỉ tự nhiên bằng tiếng Việt &amp; tiếng Anh ngoài giờ.</p>
             <div class="svc-fit">Spa · Khách sạn · Nhà hàng</div>
           </article>
@@ -1440,27 +1449,27 @@
           </div>
         </div>
         <div class="ind-tabs" role="tablist" aria-label="Nhóm ngành nghề">
-          <button class="ind-tab active" type="button" data-ind-cat="beauty">Làm đẹp &amp; Du lịch</button>
-          <button class="ind-tab" type="button" data-ind-cat="fnb">F&amp;B &amp; Bán lẻ</button>
-          <button class="ind-tab" type="button" data-ind-cat="realestate">BĐS &amp; Xây dựng</button>
-          <button class="ind-tab" type="button" data-ind-cat="biz">Giáo dục &amp; Doanh nghiệp</button>
+          <button class="ind-tab active" type="button" role="tab" aria-selected="true" data-ind-cat="beauty">Làm đẹp &amp; Du lịch</button>
+          <button class="ind-tab" type="button" role="tab" aria-selected="false" data-ind-cat="fnb">F&amp;B &amp; Bán lẻ</button>
+          <button class="ind-tab" type="button" role="tab" aria-selected="false" data-ind-cat="realestate">BĐS &amp; Xây dựng</button>
+          <button class="ind-tab" type="button" role="tab" aria-selected="false" data-ind-cat="biz">Giáo dục &amp; Doanh nghiệp</button>
         </div>
         <div class="ind-grid reveal">
           <div class="ind-col" data-ind-group="beauty">
             <h4>Làm đẹp &amp; Y tế</h4>
             <ul class="ind-list">
-              <li><button class="ind-item" type="button" data-ind="Website Spa & Wellness">Website Spa &amp; Wellness</button></li>
-              <li><button class="ind-item" type="button" data-ind="Website Thẩm mỹ viện">Website thẩm mỹ viện</button></li>
-              <li><button class="ind-item" type="button" data-ind="Website Nha khoa">Website nha khoa</button></li>
-              <li><button class="ind-item" type="button" data-ind="Website Phòng khám">Website phòng khám</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Spa & Wellness" data-service="Thiết kế website doanh nghiệp">Website Spa &amp; Wellness</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Thẩm mỹ viện" data-service="Thiết kế website doanh nghiệp">Website thẩm mỹ viện</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Nha khoa" data-service="Thiết kế website doanh nghiệp">Website nha khoa</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Phòng khám" data-service="Thiết kế website doanh nghiệp">Website phòng khám</button></li>
             </ul>
           </div>
           <div class="ind-col" data-ind-group="beauty">
             <h4>Du lịch &amp; Lưu trú</h4>
             <ul class="ind-list">
-              <li><button class="ind-item" type="button" data-ind="Website Khách sạn & Suites">Website khách sạn / Suites</button></li>
-              <li><button class="ind-item" type="button" data-ind="Website Đặt tour & Du lịch">Website đặt tour du lịch</button></li>
-              <li><button class="ind-item" type="button" data-ind="Website Homestay & Villa">Website homestay / Villa</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Khách sạn & Suites" data-service="Thiết kế website doanh nghiệp">Website khách sạn / Suites</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Đặt tour & Du lịch" data-service="Thiết kế website doanh nghiệp">Website đặt tour du lịch</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Homestay & Villa" data-service="Thiết kế website doanh nghiệp">Website homestay / Villa</button></li>
             </ul>
           </div>
 
@@ -1468,7 +1477,7 @@
             <h4>Café &amp; Nhà hàng</h4>
             <ul class="ind-list">
               <li><button class="ind-item" type="button" data-ind="Website Café & Menu QR" data-service="Menu số QR">Website Café &amp; Menu QR</button></li>
-              <li><button class="ind-item" type="button" data-ind="Website Nhà hàng song ngữ">Website nhà hàng song ngữ</button></li>
+              <li><button class="ind-item" type="button" data-ind="Website Nhà hàng song ngữ" data-service="Menu số QR">Website nhà hàng song ngữ</button></li>
             </ul>
           </div>
           <div class="ind-col" data-ind-group="fnb" hidden>
@@ -1529,44 +1538,44 @@
 
         <div class="proc-rail" role="tablist" aria-label="6 bước quy trình">
           <div class="proc-rail-progress" aria-hidden="true"></div>
-          <button class="proc-tab active" type="button" data-step="0"><span class="proc-dot">01</span><span class="proc-tab-label">Tìm hiểu nhu cầu</span></button>
-          <button class="proc-tab" type="button" data-step="1"><span class="proc-dot">02</span><span class="proc-tab-label">Ký hợp đồng</span></button>
-          <button class="proc-tab" type="button" data-step="2"><span class="proc-dot">03</span><span class="proc-tab-label">Thiết kế giao diện</span></button>
-          <button class="proc-tab" type="button" data-step="3"><span class="proc-dot">04</span><span class="proc-tab-label">Lập trình</span></button>
-          <button class="proc-tab" type="button" data-step="4"><span class="proc-dot">05</span><span class="proc-tab-label">Demo &amp; chỉnh sửa</span></button>
-          <button class="proc-tab" type="button" data-step="5"><span class="proc-dot">06</span><span class="proc-tab-label">Bàn giao website</span></button>
+          <button class="proc-tab active" type="button" role="tab" aria-selected="true" data-step="0"><span class="proc-dot">01</span><span class="proc-tab-label">Tìm hiểu nhu cầu</span></button>
+          <button class="proc-tab" type="button" role="tab" aria-selected="false" data-step="1"><span class="proc-dot">02</span><span class="proc-tab-label">Demo 48h miễn phí</span></button>
+          <button class="proc-tab" type="button" role="tab" aria-selected="false" data-step="2"><span class="proc-dot">03</span><span class="proc-tab-label">Chốt &amp; ký hợp đồng</span></button>
+          <button class="proc-tab" type="button" role="tab" aria-selected="false" data-step="3"><span class="proc-dot">04</span><span class="proc-tab-label">Lập trình</span></button>
+          <button class="proc-tab" type="button" role="tab" aria-selected="false" data-step="4"><span class="proc-dot">05</span><span class="proc-tab-label">Thử &amp; chỉnh sửa</span></button>
+          <button class="proc-tab" type="button" role="tab" aria-selected="false" data-step="5"><span class="proc-dot">06</span><span class="proc-tab-label">Bàn giao</span></button>
         </div>
 
         <div class="proc-detail-grid" id="procCards">
           <article class="proc-card active" data-step="0">
-            <div class="proc-card-head"><span class="proc-card-step">Bước 1</span><span class="proc-card-tag">Thấu hiểu</span></div>
-            <h3>Tìm hiểu nhu cầu khách hàng</h3>
-            <p>Trao đổi trực tiếp hoặc meeting online để lắng nghe yêu cầu, tính năng mong muốn và tư vấn giải pháp phù hợp.</p>
+            <div class="proc-card-head"><span class="proc-card-step">Bước 1</span><span class="proc-card-tag">Lắng nghe</span></div>
+            <h3>Tìm hiểu nhu cầu</h3>
+            <p>Trao đổi nhanh qua Zalo hoặc gọi video để hiểu đúng loại hình kinh doanh, mục tiêu và phong cách bạn mong muốn.</p>
           </article>
           <article class="proc-card" data-step="1">
-            <div class="proc-card-head"><span class="proc-card-step">Bước 2</span><span class="proc-card-tag">Minh bạch</span></div>
-            <h3>Ký hợp đồng</h3>
-            <p>Ghi nhận rõ phạm vi công việc, tiến độ và điều khoản để bảo vệ quyền lợi của cả hai bên.</p>
+            <div class="proc-card-head"><span class="proc-card-step">Bước 2</span><span class="proc-card-tag">Không đặt cọc</span></div>
+            <h3>Demo miễn phí trong 48 giờ</h3>
+            <p>Vince gửi link xem thử giao diện thật ngay trên điện thoại với tên quán của bạn. Ưng ý mới đi tiếp, không mất phí nếu chưa phù hợp.</p>
           </article>
           <article class="proc-card" data-step="2">
-            <div class="proc-card-head"><span class="proc-card-step">Bước 3</span><span class="proc-card-tag">Thiết kế</span></div>
-            <h3>Thiết kế giao diện</h3>
-            <p>Trực quan hóa bản demo giao diện theo đúng phong cách thương hiệu để bạn duyệt trước khi lập trình.</p>
+            <div class="proc-card-head"><span class="proc-card-step">Bước 3</span><span class="proc-card-tag">Minh bạch</span></div>
+            <h3>Chốt phạm vi &amp; ký hợp đồng</h3>
+            <p>Thống nhất rõ tính năng, chi phí trọn gói và tiến độ bằng văn bản rõ ràng để bảo vệ quyền lợi cả hai bên.</p>
           </article>
           <article class="proc-card" data-step="3">
-            <div class="proc-card-head"><span class="proc-card-step">Bước 4</span><span class="proc-card-tag">Lập trình</span></div>
-            <h3>Lập trình</h3>
-            <p>Hiện thực hóa thiết kế thành website và chatbot hoạt động thực tế, ổn định trên mọi thiết bị.</p>
+            <div class="proc-card-head"><span class="proc-card-step">Bước 4</span><span class="proc-card-tag">Hoàn thiện</span></div>
+            <h3>Lập trình website &amp; Trợ lý AI</h3>
+            <p>Xây dựng đầy đủ trang, kết nối Zalo / Google Sheet và cài đặt Trợ lý AI trả lời song ngữ ổn định trên mọi thiết bị.</p>
           </article>
           <article class="proc-card" data-step="4">
-            <div class="proc-card-head"><span class="proc-card-step">Bước 5</span><span class="proc-card-tag">Thử nghiệm</span></div>
-            <h3>Demo và chỉnh sửa</h3>
-            <p>Gửi bản thử nghiệm để bạn trải nghiệm, góp ý và tinh chỉnh kỹ lưỡng trước khi ra mắt.</p>
+            <div class="proc-card-head"><span class="proc-card-step">Bước 5</span><span class="proc-card-tag">Tinh chỉnh</span></div>
+            <h3>Kiểm thử &amp; chỉnh sửa</h3>
+            <p>Gửi bản chạy thử để bạn bấm duyệt từng nút trên điện thoại, góp ý và tinh chỉnh kỹ lưỡng trước khi ra mắt chính thức.</p>
           </article>
           <article class="proc-card" data-step="5">
-            <div class="proc-card-head"><span class="proc-card-step">Bước 6</span><span class="proc-card-tag">Bàn giao</span></div>
-            <h3>Bàn giao website</h3>
-            <p>Đưa sản phẩm vào vận hành chính thức, hướng dẫn sử dụng 1-1 và hỗ trợ bảo trì lâu dài.</p>
+            <div class="proc-card-head"><span class="proc-card-step">Bước 6</span><span class="proc-card-tag">Bảo hành 6 tháng</span></div>
+            <h3>Bàn giao &amp; đồng hành</h3>
+            <p>Bàn giao 100% quyền sở hữu, hướng dẫn tự sửa giá 1-1 và hỗ trợ kỹ thuật nhanh qua Zalo trên toàn quốc.</p>
           </article>
         </div>
       </div>
@@ -1581,7 +1590,7 @@
             <h2 class="section-title">Bạn lo bán hàng, phần kỹ thuật để Vince lo</h2>
           </div>
         </div>
-        <div class="addon-grid stagger reveal" style="grid-template-columns: repeat(4, minmax(0, 1fr));">
+        <div class="addon-grid stagger reveal">
           <div class="addon-card"><strong>Tên miền &amp; Bảo mật</strong><span>Cài sẵn địa chỉ riêng &amp; ổ khóa an toàn HTTPS.</span></div>
           <div class="addon-card"><strong>Google Maps &amp; Tìm kiếm</strong><span>Giúp khách quanh quán dễ tìm thấy trên Google.</span></div>
           <div class="addon-card"><strong>Zalo &amp; Google Sheet</strong><span>Tự nhận lịch hẹn &amp; đổi giá không cần biết code.</span></div>
@@ -1726,7 +1735,7 @@
           </article>
           <article class="price-card featured reveal">
             <span class="price-badge">Được chọn nhiều</span>
-            <div class="price-name">Website + Chatbot AI 24/7</div>
+            <div class="price-name">Website + Trợ lý AI 24/7</div>
             <div class="price-amt">Từ 5.5 triệu</div>
             <p class="price-sub">Bàn giao 7 – 12 ngày</p>
             <ul class="price-list">
@@ -1735,7 +1744,7 @@
               <li>Tự lưu SĐT đặt lịch về Google Sheet / Zalo</li>
               <li>Sở hữu 100% mã nguồn &amp; bảo hành 6 tháng</li>
             </ul>
-            <a class="btn btn-primary" href="#contact" data-pick-service="Chatbot AI 24/7">Đặt demo miễn phí</a>
+            <a class="btn btn-primary" href="#contact" data-pick-service="Trợ lý AI 24/7">Đặt demo miễn phí</a>
           </article>
           <article class="price-card reveal">
             <div class="price-name">Phần mềm đặt lịch &amp; quản lý riêng</div>
@@ -1749,6 +1758,8 @@
             <a class="btn btn-ghost" href="#contact" data-pick-service="Phần mềm đặt lịch & quản lý riêng">Trao đổi yêu cầu</a>
           </article>
         </div>
+        <p class="price-swipe-hint">← Vuốt ngang để xem thêm gói →</p>
+        <p class="price-note">Sau 6 tháng bảo hành: tên miền &amp; hosting gia hạn theo giá gốc nhà cung cấp, chi phí AI tính theo mức dùng thực tế. <a href="#faq">Xem chi tiết trong Hỏi đáp</a></p>
       </div>
     </section>
 
@@ -1765,7 +1776,7 @@
         <div class="contact-grid">
           <div class="reveal">
             <div class="c-row">
-              <div><div class="c-label">Zalo / Điện thoại</div><div class="c-val">0337 244 067</div></div>
+              <div><div class="c-label">Zalo / Điện thoại</div><a class="c-val" href="tel:0337244067" style="text-decoration:underline;text-decoration-color:var(--line-strong);">0337 244 067</a></div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
                 <a class="btn btn-zalo btn-sm" href="https://zalo.me/0337244067" target="_blank" rel="noreferrer">Nhắn Zalo ↗</a>
                 <button class="btn btn-ghost btn-sm" type="button" data-copy="0337244067">Sao chép</button>
@@ -1802,7 +1813,7 @@
                 <option>Website bán hàng</option>
                 <option>Menu số QR</option>
                 <option>Phần mềm đặt lịch &amp; quản lý riêng</option>
-                <option>Chatbot AI 24/7</option>
+                <option>Trợ lý AI 24/7</option>
                 <option>Tự động hóa lịch hẹn &amp; báo cáo</option>
                 <option>App di động Android / QR</option>
               </select>
@@ -1841,12 +1852,12 @@
         <div class="footer-col">
           <h4>Dịch vụ</h4>
           <ul>
-            <li><a href="#svc-corp">Thiết kế website doanh nghiệp</a></li>
-            <li><a href="#svc-landing">Thiết kế landing page</a></li>
+            <li><a href="#svc-corp">Website doanh nghiệp</a></li>
+            <li><a href="#svc-landing">Trang đích quảng cáo</a></li>
             <li><a href="#svc-shop">Website bán hàng</a></li>
-            <li><a href="#svc-webapp">Web application</a></li>
-            <li><a href="#svc-chatbot">Chatbot AI &amp; Tự động hóa</a></li>
-            <li><a href="#svc-mobile">App di động Android / QR</a></li>
+            <li><a href="#svc-qr">Menu số QR</a></li>
+            <li><a href="#svc-webapp">Phần mềm quản lý riêng</a></li>
+            <li><a href="#svc-chatbot">Trợ lý AI 24/7</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -1969,27 +1980,46 @@
       if (target) spyIO.observe(target);
     });
 
-    // Industry 4-tab filter
-    const indTabs = document.querySelectorAll(".ind-tab");
+    // Industry 4-tab filter (with aria-selected + arrow keys)
+    const indTabs = Array.from(document.querySelectorAll(".ind-tab"));
     const indGroups = document.querySelectorAll("[data-ind-group]");
-    indTabs.forEach(tab => {
-      tab.addEventListener("click", () => {
-        const cat = tab.dataset.indCat;
-        indTabs.forEach(t => t.classList.toggle("active", t === tab));
-        indGroups.forEach(g => g.hidden = g.dataset.indGroup !== cat);
+    function selectIndTab(tab) {
+      const cat = tab.dataset.indCat;
+      indTabs.forEach(t => {
+        const active = t === tab;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      indGroups.forEach(g => g.hidden = g.dataset.indGroup !== cat);
+    }
+    indTabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => selectIndTab(tab));
+      tab.addEventListener("keydown", e => {
+        if (e.key === "ArrowRight") { const next = indTabs[(i + 1) % indTabs.length]; selectIndTab(next); next.focus(); }
+        if (e.key === "ArrowLeft") { const prev = indTabs[(i - 1 + indTabs.length) % indTabs.length]; selectIndTab(prev); prev.focus(); }
       });
     });
 
-    // 6-step process (dynamic progress rail)
-    const procTabs = document.querySelectorAll(".proc-tab");
+    // 6-step process (dynamic progress rail + aria-selected + arrow keys)
+    const procTabs = Array.from(document.querySelectorAll(".proc-tab"));
     const procCards = document.querySelectorAll(".proc-card");
     const procProgress = document.querySelector(".proc-rail-progress");
     function setActiveStep(idx) {
-      procTabs.forEach((t, i) => t.classList.toggle("active", i === idx));
+      procTabs.forEach((t, i) => {
+        const active = i === idx;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
       procCards.forEach((c, i) => c.classList.toggle("active", i === idx));
       if (procProgress) procProgress.style.transform = `scaleX(${Math.max(0, Math.min(1, idx / 5))})`;
     }
-    procTabs.forEach(t => t.addEventListener("click", () => setActiveStep(Number(t.dataset.step))));
+    procTabs.forEach((t, i) => {
+      t.addEventListener("click", () => setActiveStep(i));
+      t.addEventListener("keydown", e => {
+        if (e.key === "ArrowRight") { const n = (i + 1) % procTabs.length; setActiveStep(n); procTabs[n].focus(); }
+        if (e.key === "ArrowLeft") { const p = (i - 1 + procTabs.length) % procTabs.length; setActiveStep(p); procTabs[p].focus(); }
+      });
+    });
     procCards.forEach(c => c.addEventListener("click", () => setActiveStep(Number(c.dataset.step))));
     setActiveStep(0);
 
@@ -2106,13 +2136,20 @@
     });
     renderDots(); updateBookUI();
 
-    // Unified Interactive Assistant (shared state, compound matching, tappable Zalo CTA)
+    // Unified Interactive Assistant (sessionStorage, undo clear, compound matching, tappable Zalo CTA)
     const chatBody = document.getElementById("chatMessages");
     const chatInput = document.getElementById("chatInput");
     const popupBody = document.getElementById("popupMessages");
     const popupInput = document.getElementById("popupChatInput");
     const WELCOME_MSG = { role: "bot", text: "Chào bạn! Mình là Trợ lý của Vince. Bạn cứ hỏi tự nhiên (có dấu hay không dấu đều hiểu): bảng giá, menu QR, spa, thời gian làm hay demo 48h nhé!", showZalo: false };
     let chatHistory = [WELCOME_MSG];
+    try {
+      const savedChat = JSON.parse(sessionStorage.getItem("vince-chat") || "null");
+      if (Array.isArray(savedChat) && savedChat.length) chatHistory = savedChat.filter(m => !m.typing);
+    } catch {}
+    function persistChat() {
+      try { sessionStorage.setItem("vince-chat", JSON.stringify(chatHistory.filter(m => !m.typing))); } catch {}
+    }
 
     function normalizeVi(str) {
       return (str || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").trim();
@@ -2127,7 +2164,7 @@
         parts.push("• Thời gian: 5–7 ngày (Menu QR / 1 trang) hoặc 7–12 ngày (Website đầy đủ). Luôn có demo miễn phí trong 48 giờ!");
       if (/menu|qr|cafe|ca phe|nha hang|restaurant/.test(s))
         parts.push("• Menu QR: Khách quét tại bàn là xem ngay (Việt / Anh), không cần tải app, bạn tự đổi giá bất cứ lúc nào.");
-      if (/spa|khach san|hotel|dat lich|book/.test(s))
+      if (/\b(spa|khach san|hotel|dat lich|booking|book)\b/.test(s))
         parts.push("• Spa / Khách sạn: Web bảng giá + đặt lịch + Trợ lý AI báo lịch trống 24/7, lưu SĐT về Zalo / Google Sheet.");
       if (/chatbot|ai|bot|tu dong/.test(s))
         parts.push("• Trợ lý AI 24/7: Trực tin nhắn thay nhân viên ca tối, sửa bảng giá trên Google Sheet là bot tự cập nhật ngay.");
@@ -2156,6 +2193,19 @@
         return d;
       }
       d.textContent = msg.text;
+      if (msg.showUndo && lastClearedChat) {
+        const undo = document.createElement("button");
+        undo.type = "button";
+        undo.className = "undo-link";
+        undo.textContent = "Hoàn tác";
+        undo.addEventListener("click", () => {
+          chatHistory = lastClearedChat;
+          lastClearedChat = null;
+          persistChat();
+          syncAllChats();
+        });
+        d.appendChild(undo);
+      }
       if (msg.showZalo) {
         const br = document.createElement("br");
         const a = document.createElement("a");
@@ -2168,6 +2218,7 @@
       }
       return d;
     }
+    let lastClearedChat = null;
     function syncAllChats() {
       [chatBody, popupBody].forEach(body => {
         if (!body) return;
@@ -2181,14 +2232,17 @@
       if (!clean) return;
       if (chatInput) chatInput.value = "";
       if (popupInput) popupInput.value = "";
+      chatHistory = chatHistory.filter(m => !m.showUndo);
       chatHistory.push({ role: "user", text: clean });
       const typingItem = { role: "bot", typing: true };
       chatHistory.push(typingItem);
+      persistChat();
       syncAllChats();
       setTimeout(() => {
         const res = answerQuery(clean);
         const idx = chatHistory.indexOf(typingItem);
         if (idx !== -1) chatHistory[idx] = { role: "bot", text: res.text, showZalo: res.showZalo };
+        persistChat();
         syncAllChats();
       }, 260);
     }
@@ -2196,7 +2250,13 @@
     document.getElementById("popupChatForm")?.addEventListener("submit", e => { e.preventDefault(); sendUnifiedChat(popupInput.value); });
     document.querySelectorAll(".chip").forEach(btn => btn.addEventListener("click", () => sendUnifiedChat(btn.dataset.ask)));
     document.querySelectorAll("[data-clear-chat]").forEach(btn => btn.addEventListener("click", () => {
-      chatHistory = [WELCOME_MSG];
+      if (chatHistory.length > 1) {
+        lastClearedChat = chatHistory.filter(m => !m.typing && !m.showUndo);
+        chatHistory = [{ role: "bot", text: "Đã xóa lịch sử trò chuyện.", showUndo: true, showZalo: false }];
+      } else {
+        chatHistory = [WELCOME_MSG];
+      }
+      persistChat();
       syncAllChats();
     }));
     syncAllChats();
@@ -2242,7 +2302,7 @@
     const bizPhoneHint = document.getElementById("bizPhoneHint");
     function isValidVnPhone(val) {
       const digits = (val || "").replace(/[\s.-]/g, "");
-      return /^(0|\+84)[35789]\d{8}$/.test(digits);
+      return /^(0|\+?84)([35789]\d{8}|2\d{9})$/.test(digits);
     }
     function setFieldError(el, hintEl, msg) {
       if (!el || !hintEl) return;
@@ -2298,7 +2358,7 @@
           formStatus.classList.add("err");
           formStatus.innerHTML = 'Chưa gửi được lúc này — bạn nhắn nhanh qua <a href="https://zalo.me/0337244067" target="_blank" rel="noreferrer" style="text-decoration:underline;font-weight:600;">Zalo 0337 244 067</a> nhé!';
         } else {
-          formStatus.textContent = "Đã gửi thành công! Vince sẽ nhắn Zalo / gọi lại cho bạn trong ngày.";
+          formStatus.textContent = `Đã gửi yêu cầu cho "${n}" (${p})! Vince sẽ nhắn Zalo / gọi lại trong ngày.`;
           e.target.reset();
         }
       } catch {
