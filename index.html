@@ -1077,12 +1077,12 @@
       .footer-grid { grid-template-columns: 1fr 1fr; gap: 22px; padding-bottom: 24px; }
       .footer-grid > div:first-child, .footer-grid > div:last-child { grid-column: 1 / -1; }
 
-      /* Smaller header & FAB chat bubble */
+      /* Smaller header & FAB chat bubble (reduce duplicate CTA density on phone) */
       .header-inner { gap: 8px; height: 58px; }
       .brand-name { font-size: 1.18rem; }
       .header-actions { gap: 6px; }
-      .header-actions .btn-sm { padding: 0 10px; font-size: 0.76rem; height: 32px; }
-      .theme-btn { padding: 0 8px; height: 32px; font-size: 0.66rem; }
+      .header-actions .btn-sm { display: none; }
+      .theme-btn { padding: 0 10px; height: 32px; font-size: 0.7rem; }
       .fab-chat { width: 46px; height: 46px; right: 14px; bottom: 16px; }
       .fab-chat svg { width: 20px; height: 20px; }
       .chat-popup { right: 12px; bottom: 72px; width: calc(100vw - 24px); }
@@ -1697,7 +1697,7 @@
           </article>
         </div>
         <p class="price-swipe-hint">← Vuốt ngang để xem thêm gói →</p>
-        <p class="price-note">Sau 6 tháng bảo hành: tên miền &amp; hosting gia hạn theo giá gốc nhà cung cấp, chi phí AI tính theo mức dùng thực tế. <a href="#faq">Xem chi tiết trong Hỏi đáp</a></p>
+        <p class="price-note">Sau 6 tháng bảo hành: tên miền tham khảo ~250k–350k/năm, hosting từ miễn phí tùy lượng khách, chi phí AI tính theo mức dùng thực tế. <a href="#faq">Xem chi tiết</a></p>
       </div>
     </section>
 
@@ -1757,7 +1757,7 @@
           </details>
           <details class="faq-item">
             <summary>Sau 6 tháng bảo hành có phát sinh phí duy trì không?</summary>
-            <p>Tên miền và hosting gia hạn trực tiếp theo giá gốc nhà cung cấp (không đội giá). Riêng Trợ lý AI chỉ tính theo lượng tin nhắn thực tế — Vince báo rõ chi phí dự kiến trước khi làm.</p>
+            <p>Tên miền và hosting gia hạn trực tiếp theo giá gốc nhà cung cấp (tham khảo: tên miền ~250k–350k/năm tùy đuôi `.com`/`.vn`, hosting có thể bắt đầu từ gói miễn phí tùy lượng khách). Riêng Trợ lý AI chỉ tính theo lượng tin nhắn thực tế — Vince báo rõ trước khi làm.</p>
           </details>
           <details class="faq-item">
             <summary>Tôi có sở hữu 100% website &amp; tự sửa giá được không?</summary>
@@ -1790,7 +1790,7 @@
           <div>
             <p class="kicker">Liên hệ</p>
             <h2 class="section-title">Nhận tư vấn &amp; bản demo miễn phí</h2>
-            <p class="section-note">Phục vụ toàn quốc — phản hồi trong ngày qua Zalo hoặc email.</p>
+            <p class="section-note">Trực tiếp thiết kế &amp; hỗ trợ 1-1 bởi <strong>Ưng Đỗ Thế Vinh</strong> — phục vụ toàn quốc, phản hồi trong ngày qua Zalo hoặc email.</p>
           </div>
         </div>
         <div class="contact-grid">
@@ -1857,7 +1857,7 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand"><img class="brand-mark-svg" src="assets/vince_logo.png" alt="Logo Vince" width="34" height="34" /><span>Vince</span></div>
-          <p class="footer-desc">Thiết kế và phát triển website, web application và chatbot AI cho doanh nghiệp vừa và nhỏ trên toàn quốc. Tiếp nhận yêu cầu, tư vấn phạm vi và chịu trách nhiệm triển khai.</p>
+          <p class="footer-desc">Vận hành trực tiếp bởi <strong>Ưng Đỗ Thế Vinh</strong> — thiết kế website và Trợ lý AI cho doanh nghiệp vừa và nhỏ trên toàn quốc. Tư vấn rõ ràng, làm thật và đồng hành lâu dài.</p>
           <span class="footer-status"><span class="eyebrow-dot"></span>Nhận tư vấn dự án mới</span>
         </div>
         <div class="footer-col">
