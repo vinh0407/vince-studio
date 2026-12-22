@@ -675,15 +675,21 @@
 
     /* Hospitality UI Preview Mocks (Spa & Menu QR VI/EN) */
     .spa-mock, .qr-mock {
-      background: var(--surface); color: var(--ink); border-radius: 8px; padding: 14px 16px;
-      aspect-ratio: 16 / 9; display: flex; flex-direction: column; justify-content: space-between;
+      background: var(--surface); color: var(--ink); border-radius: 8px;
+      display: flex; flex-direction: column; justify-content: space-between;
       border: 1px solid var(--line-strong); overflow: hidden;
     }
-    .mock-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
-    .mock-brand { font-family: var(--font-display); font-size: 0.92rem; font-weight: 700; letter-spacing: 0.02em; }
-    .mock-tag { font-family: var(--font-mono); font-size: 0.6rem; padding: 2px 7px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); }
-    .mock-list { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
-    .mock-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.78rem; padding: 5px 8px; border-radius: 6px; background: var(--bg-alt); }
+    .mock-photo {
+      width: 100%; height: 118px; object-fit: cover; display: block;
+      transition: transform 0.55s var(--ease);
+    }
+    .spa-mock:hover .mock-photo, .qr-mock:hover .mock-photo { transform: scale(1.03); }
+    .mock-inner { padding: 11px 14px 12px; display: flex; flex-direction: column; gap: 6px; }
+    .mock-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+    .mock-brand { font-family: var(--font-display); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.02em; }
+    .mock-tag { font-family: var(--font-mono); font-size: 0.58rem; padding: 2px 7px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); }
+    .mock-list { display: flex; flex-direction: column; gap: 4px; margin: 2px 0; }
+    .mock-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 0.74rem; padding: 4px 8px; border-radius: 5px; background: var(--bg-alt); }
     .mock-row strong { font-weight: 600; color: var(--ink); }
     .mock-row span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--gold); font-weight: 600; }
     .mock-foot { display: flex; align-items: center; justify-content: space-between; font-size: 0.68rem; color: var(--ink-muted); padding-top: 6px; border-top: 1px solid var(--line); }
@@ -1238,13 +1244,16 @@
           <div class="book-track" id="bookTrack" tabindex="0" aria-label="Danh sách mẫu lướt ngang">
             <article class="case is-active" data-cats="web" data-title="Spa & Wellness">
               <div class="spa-mock" aria-label="Bố cục minh họa website Spa và đặt lịch">
-                <div class="mock-bar"><span class="mock-brand">Mộc An Spa</span><span class="mock-tag">Bố cục minh họa</span></div>
-                <div class="mock-list">
-                  <div class="mock-row"><strong>Massage trị liệu 60p</strong><span>350.000đ</span></div>
-                  <div class="mock-row"><strong>Chăm sóc da chuyên sâu</strong><span>490.000đ</span></div>
-                  <div class="mock-row"><strong>Gội đầu dưỡng sinh</strong><span>180.000đ</span></div>
+                <img class="mock-photo" src="assets/spa_demo.jpg" alt="Không gian Mộc An Spa — Ảnh minh họa giao diện website Spa" />
+                <div class="mock-inner">
+                  <div class="mock-bar"><span class="mock-brand">Mộc An Spa</span><span class="mock-tag">Bố cục minh họa</span></div>
+                  <div class="mock-list">
+                    <div class="mock-row"><strong>Massage trị liệu 60p</strong><span>350.000đ</span></div>
+                    <div class="mock-row"><strong>Chăm sóc da chuyên sâu</strong><span>490.000đ</span></div>
+                    <div class="mock-row"><strong>Gội đầu dưỡng sinh</strong><span>180.000đ</span></div>
+                  </div>
+                  <div class="mock-foot"><span>Mở cửa 9:00 – 21:00 · VI / EN</span><a class="mock-cta" href="https://zalo.me/0337244067" target="_blank" rel="noreferrer">Đặt lịch Zalo</a></div>
                 </div>
-                <div class="mock-foot"><span>Mở cửa 9:00 – 21:00 · VI / EN</span><a class="mock-cta" href="https://zalo.me/0337244067" target="_blank" rel="noreferrer">Đặt lịch Zalo</a></div>
               </div>
               <div class="case-body">
                 <div class="case-head-row"><span class="case-num">01</span><span class="case-year">Mẫu Spa &amp; Thẩm mỹ</span></div>
@@ -1264,19 +1273,22 @@
 
             <article class="case" data-cats="web mobile" data-title="Menu QR Song Ngữ">
               <div class="qr-mock" id="qrMock" aria-label="Bố cục minh họa Menu QR song ngữ">
-                <div class="mock-bar">
-                  <span class="mock-brand" id="qrTitle">Cà Phê An · Bàn 04</span>
-                  <div class="qr-lang-toggle" role="group" aria-label="Đổi ngôn ngữ menu demo">
-                    <button class="qr-lang-btn active" type="button" data-qr-lang="vi">VI</button>
-                    <button class="qr-lang-btn" type="button" data-qr-lang="en">EN</button>
+                <img class="mock-photo" src="assets/cafe_qr_demo.jpg" alt="Cà phê muối, trà đào cam sả và bánh croissant — Ảnh minh họa Menu QR" />
+                <div class="mock-inner">
+                  <div class="mock-bar">
+                    <span class="mock-brand" id="qrTitle">Cà Phê An · Bàn 04</span>
+                    <div class="qr-lang-toggle" role="group" aria-label="Đổi ngôn ngữ menu demo">
+                      <button class="qr-lang-btn active" type="button" data-qr-lang="vi">VI</button>
+                      <button class="qr-lang-btn" type="button" data-qr-lang="en">EN</button>
+                    </div>
                   </div>
+                  <div class="mock-list" id="qrItems">
+                    <div class="mock-row"><strong>Cà phê muối đặc biệt</strong><span>45.000đ</span></div>
+                    <div class="mock-row"><strong>Trà đào cam sả</strong><span>52.000đ</span></div>
+                    <div class="mock-row"><strong>Bánh croissant bơ Pháp</strong><span>48.000đ</span></div>
+                  </div>
+                  <div class="mock-foot"><span id="qrNote">Bố cục minh họa · Không cần tải app</span><button class="mock-cta" type="button" id="qrBtn" data-pick-service="Menu số QR">Gọi món</button></div>
                 </div>
-                <div class="mock-list" id="qrItems">
-                  <div class="mock-row"><strong>Cà phê muối đặc biệt</strong><span>45.000đ</span></div>
-                  <div class="mock-row"><strong>Trà đào cam sả</strong><span>52.000đ</span></div>
-                  <div class="mock-row"><strong>Bánh croissant bơ Pháp</strong><span>48.000đ</span></div>
-                </div>
-                <div class="mock-foot"><span id="qrNote">Bố cục minh họa · Không cần tải app</span><button class="mock-cta" type="button" id="qrBtn" data-pick-service="Menu số QR">Gọi món</button></div>
               </div>
               <div class="case-body">
                 <div class="case-head-row"><span class="case-num">02</span><span class="case-year">Mẫu Café &amp; Nhà hàng</span></div>
