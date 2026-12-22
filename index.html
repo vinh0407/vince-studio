@@ -2001,8 +2001,14 @@
           })
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
-        formStatus.textContent = "Đã gửi yêu cầu thành công! Vince sẽ phản hồi qua Zalo / email sớm nhất.";
-        e.target.reset();
+        const data = await res.json();
+        if (data.success === "false" || data.success === false) {
+          formStatus.classList.add("err");
+          formStatus.textContent = "Biểu mẫu đang chờ kích hoạt lần đầu. Vui lòng nhắn Zalo 0337 244 067 hoặc thử lại sau ít phút!";
+        } else {
+          formStatus.textContent = "Đã gửi yêu cầu thành công! Vince sẽ phản hồi qua Zalo / email sớm nhất.";
+          e.target.reset();
+        }
       } catch {
         formStatus.classList.add("err");
         formStatus.textContent = "Không gửi trực tiếp được, đang mở ứng dụng email của bạn...";
